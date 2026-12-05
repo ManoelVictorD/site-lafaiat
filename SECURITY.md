@@ -1,0 +1,57 @@
+# Política de Segurança — L'Afaiat
+
+## Versões suportadas
+
+O site é publicado diretamente da branch `main` via GitHub Pages — não há
+versões numeradas nem releases. Só a versão atualmente no ar recebe
+correções de segurança.
+
+| Versão | Suporte |
+| ------ | ------- |
+| `main` (site no ar em https://lafaiat.com) | ✅ Suportada |
+| Commits antigos / branches | ❌ Sem suporte |
+
+## Como reportar uma vulnerabilidade
+
+**Não abra uma issue pública.** Para reportar uma falha de segurança,
+use as **GitHub Security Advisories** do repositório:
+
+👉 https://github.com/ManoelVictorD/site-lafaiat/security/advisories/new
+
+(aba **Security** do repositório → **Report a vulnerability**).
+
+Inclua, se possível:
+
+- descrição da falha e o que um atacante conseguiria fazer com ela;
+- a URL ou o arquivo afetado;
+- passos para reproduzir;
+- se já foi explorada ou divulgada em algum lugar.
+
+**Prazo de resposta:** confirmamos o recebimento em até **72 horas** e
+informamos o prazo estimado da correção. Pedimos que a falha não seja
+divulgada publicamente até a correção estar no ar.
+
+## Escopo
+
+Este repositório é um **site 100% estático** (HTML + CSS + JavaScript,
+sem build e sem dependências de servidor), publicado no GitHub Pages:
+
+- **Não há backend próprio** — não há servidor, banco de dados, sessão,
+  autenticação nem API neste repositório.
+- **Formulários via FormSubmit** (https://formsubmit.co) — os envios vão
+  para `contato@lafaiat.com` através do serviço externo; a segurança do
+  processamento e do armazenamento das mensagens é responsabilidade do
+  FormSubmit. O que está no nosso escopo: os campos do formulário, a
+  validação no navegador (`assets/js/forms.js`) e o anti-spam por
+  honeypot (`_honey`).
+- **Não há credenciais no repositório** — nenhuma chave, token ou senha
+  é commitada. O CI (gitleaks) varre o histórico a cada push/PR e
+  qualquer segredo encontrado deve ser revogado e removido do histórico.
+- **Dependências de terceiros via CDN** — Google Fonts (Poppins) e Font
+  Awesome 6.1.0 (cdnjs, com verificação de integridade SRI). Falhas
+  nessas bibliotecas devem ser reportadas aos respectivos projetos;
+  se afetarem este site, reporte aqui também para atualizarmos a versão.
+
+Fora de escopo: o conteúdo editorial do site, a caixa de e-mail
+`contato@lafaiat.com` e a conta do FormSubmit — esses são gerenciados
+pela L'Afaiat fora deste repositório.

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://html-validate.org/schemas/html-validate.json",
+  "extends": [
+    "html-validate:recommended"
+  ],
+  "rules": {
+    "tel-non-breaking": "off"
+  }
+}

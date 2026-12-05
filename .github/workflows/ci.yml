@@ -1,0 +1,84 @@
+# CI do site estático da L'Afaiat — sem build, sem dependências.
+# Valida JS, HTML e links; varre o histórico em busca de segredos
+# (gitleaks) e analisa o código com o CodeQL. Só ações gratuitas.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    name: Validar site estático
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verificar sintaxe do JavaScript
+        run: |
+          node --check assets/js/main.js
+          node --check assets/js/forms.js
+
+      - name: Validar HTML
+        # Regras em .htmlvalidate.json. A única regra desligada é
+        # tel-non-breaking — o motivo está em docs/architecture.md.
+        run: >-
+          npx --yes html-validate@8
+          index.html blog/index.html contato/index.html
+          portfolio/index.html sobre-nos/index.html
+          trabalhe-conosco/index.html obrigado/index.html
+          blog.index.html "Blog/blog.index.html"
+          "Contato/contato.index.html"
+          "Portifólio/portfolio.index.html"
+          "Sobre Nós/sobrenos.index.html"
+          "Trabalhe Conosco/trabalheconosco.index.html"
+
+      - name: Verificar links (locais e externos)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # --root-dir é obrigatório: o site usa links a partir da raiz
+          # (/assets/..., /blog/, ...). O formato é o do exemplo da
+          # documentação da própria lychee-action. --index-files faz
+          # /blog/ exigir blog/index.html. Exclusões documentadas
+          # em .lycheeignore.
+          args: >-
+            --root-dir "$(pwd)" --verbose --no-progress
+            --index-files index.html './**/*.html'
+          fail: true
+
+  codeql:
+    name: CodeQL (JavaScript)
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Inicializar CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript
+
+      - name: Analisar com CodeQL
+        uses: github/codeql-action/analyze@v3
+
+  gitleaks:
+    name: Gitleaks (segredos no histórico)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout com histórico completo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Varrer segredos
+        uses: gitleaks/gitleaks-action@v2

@@ -1,0 +1,11 @@
+# Dependabot — só GitHub Actions.
+# O repositório não tem package.json nem dependências de nenhum
+# ecossistema de pacotes (site estático, sem build), então não há
+# nada a atualizar em npm/pip — só as versões das Actions do CI.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5

@@ -1,0 +1,14 @@
+# Exclusões do verificador de links (lychee).
+# Cada linha é uma expressão regular casada com a URL.
+# Ver docs/architecture.md ("Links externos") para o contexto.
+
+# Preconnect hints — são origens nuas, não páginas: retornam 404 por
+# definição. A URL real da folha de estilos do Google Fonts
+# (fonts.googleapis.com/css2?...) é verificada normalmente.
+^https://fonts\.googleapis\.com/?$
+^https://fonts\.gstatic\.com/?$
+
+# Esquemas que o lychee não consegue verificar (mailto: já é ignorado por
+# padrão; tel: não é um esquema suportado). São links válidos do site.
+^mailto:
+^tel:
