@@ -1,0 +1,121 @@
+# L'Afaiat — Site institucional
+
+Site estático da **L'Afaiat**, confecção private label de moda feminina (Jundiaí — SP).
+Publicado em **https://lafaiat.com** via GitHub Pages (ver `CNAME`).
+
+## Páginas
+
+| Página | URL |
+|---|---|
+| Início | `/` |
+| Sobre Nós | `/sobre-nos/` |
+| Portfólio | `/portfolio/` |
+| Blog | `/blog/` |
+| Contato | `/contato/` |
+| Trabalhe Conosco | `/trabalhe-conosco/` |
+| Agradecimento (pós-formulário) | `/obrigado/` |
+
+## Tecnologias
+
+- **HTML5 + CSS3 + JavaScript** (sem build, sem dependências de servidor)
+- **Poppins** (Google Fonts) e **Font Awesome 6.1.0** (CDN com verificação de integridade SRI)
+- **FormSubmit** (https://formsubmit.co) para os formulários — gratuito, sem conta
+- Hospedagem: **GitHub Pages** (estática)
+
+## Estrutura
+
+```
+├── index.html                 # Página inicial
+├── blog/                      # Blog
+├── contato/                   # Contato (formulário)
+├── portfolio/                 # Portfólio de marcas
+├── sobre-nos/                 # História, missão, visão e valores
+├── trabalhe-conosco/          # Candidatura (formulário + anexo de currículo)
+├── obrigado/                  # Página de agradecimento pós-envio
+├── assets/
+│   ├── css/main.css           # Folha de estilos única (compartilhada)
+│   ├── js/main.js             # Menu mobile + rolagem suave
+│   ├── js/forms.js            # Validação dos formulários
+│   └── img/                   # Imagens (uma cópia de cada; marcas em img/marcas/)
+├── favicon.ico
+└── CNAME                      # lafaiat.com
+```
+
+Os arquivos `Blog/`, `Contato/`, `Portifólio/`, `Sobre Nós/`, `Trabalhe Conosco/` e
+`blog.index.html` (raiz) são apenas **redirecionamentos** para as novas URLs —
+existem para não quebrar links e favoritos antigos.
+
+## Formulários (FormSubmit — gratuito)
+
+Os dois formulários enviam para **contato@lafaiat.com** via FormSubmit, com:
+
+- Resposta automática ao remetente (`_autoresponse`)
+- Proteção anti-spam: reCAPTCHA do FormSubmit + campo honeypot (`_honey`)
+- Assunto personalizado e template de tabela no e-mail
+- Redirecionamento para `/obrigado/` após o envio
+- O formulário de candidatura aceita anexo em PDF (máx. 2 MB; o serviço aceita
+  até 10 MB no total dos anexos)
+
+**Limitação — validação do PDF é só no navegador:** a checagem do anexo (só
+PDF, máx. 2 MB) acontece apenas no navegador do visitante
+(`assets/js/forms.js`). O FormSubmit (plano gratuito) **não valida o tipo de
+arquivo no servidor** — um envio com JavaScript desativado ou burlado poderia
+entregar um arquivo que não seja PDF. Garantia no servidor exigiria um backend
+próprio ou um serviço com validação de anexo.
+
+### ⚠️ Ativação obrigatória (único passo manual)
+
+**Antes dos formulários funcionarem, o FormSubmit precisa ser ativado uma única
+vez:** quando o primeiro envio acontecer, o FormSubmit manda um e-mail de
+confirmação para **contato@lafaiat.com** pedindo para confirmar o endereço.
+**Enquanto esse e-mail não for confirmado (um clique), os envios NÃO chegam.**
+
+Passos:
+1. Abra o site e envie um teste em cada formulário (contato e candidatura).
+2. Abra a caixa de entrada de contato@lafaiat.com e confirme os dois e-mails
+   do FormSubmit ("Please confirm your email address" / "Activate form").
+3. Pronto: os envios passam a chegar normalmente, sem mais nenhuma ação.
+
+Se um envio for perdido, o arquivo de envios do FormSubmit guarda as mensagens
+por 30 dias (anexos não ficam no arquivo — só no e-mail).
+
+## Pré-visualização local
+
+O site usa caminhos a partir da raiz (`/assets/...`), então **não abra os
+arquivos direto pelo `file://`**. Sirva a pasta raiz com um servidor local:
+
+```bash
+python3 -m http.server 8000
+# abrir http://localhost:8000/
+```
+
+## Publicação
+
+Push na branch `main` publica automaticamente no GitHub Pages. Não há etapa de
+build. O domínio é configurado pelo arquivo `CNAME` (`lafaiat.com`).
+
+### ⚠️ Procedimento de commit — LEIA ANTES DE COMMITAR
+
+**Não commite só o que está staged.** As páginas reescritas, o CSS/JS novo, os
+redirecionamentos, o `README.md`, o `.gitignore`, o `favicon.ico` e a página
+`/obrigado/` estão **untracked** (não aparecem no `git add` padrão de arquivos
+modificados); o index contém só renomeações e deleções. Um commit apenas do
+staged publicaria as deleções/renomeações **sem** o CSS/JS e as páginas novas
+— um site quebrado no ar.
+
+Procedimento correto:
+
+```bash
+git add -A
+git status   # conferir: devem aparecer os 48 arquivos do site
+git commit   # só depois da conferência acima
+```
+
+O `AUDIT-FIX-REPORT.md` **não** entra nesse total de 48 — ele só é commitado
+se houver decisão expressa para isso (ver o relatório, seção "Correções
+pós-revisão").
+
+## Licença
+
+Site comercial da L'Afaiat — **todos os direitos reservados**. Não há licença de
+código aberto neste repositório.

@@ -1,0 +1,14 @@
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+
+# Temporários
+*.log
+*.tmp
+
+# Dependências futuras (não há node_modules hoje — prevenção)
+node_modules/
