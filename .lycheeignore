@@ -12,3 +12,9 @@
 # padrão; tel: não é um esquema suportado). São links válidos do site.
 ^mailto:
 ^tel:
+
+# Instagram — retorna 429 (Too Many Requests) a partir dos runners do
+# GitHub (anti-bot). O link é válido: é o perfil oficial da cliente
+# (@lafaiat.confeccoes). Adicionado após a primeira execução do CI
+# (2026-12-05), que falhou com 8 erros 429 — todos neste mesmo link.
+^https://www\.instagram\.com/
