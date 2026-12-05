@@ -18,7 +18,12 @@ Publicado em **https://lafaiat.com** via GitHub Pages (ver `CNAME`).
 ## Tecnologias
 
 - **HTML5 + CSS3 + JavaScript** (sem build, sem dependências de servidor)
-- **Poppins** (Google Fonts) e **Font Awesome 6.1.0** (CDN com verificação de integridade SRI)
+- **Poppins auto-hospedada** (`assets/fonts/`, woff2) e **tokens de design**
+  (`assets/css/tokens.css`); **Lucide** (ícones de interface, auto-hospedado)
+  + **Font Awesome 6.1.0** (CDN com verificação de integridade SRI — só
+  ícones de marca: Facebook, Instagram, WhatsApp)
+- **Imagens WebP** com `srcset` e fallback JPEG/PNG original
+  (`assets/img/*.webp`); `sitemap.xml`, `robots.txt` e JSON-LD (Organization)
 - **FormSubmit** (https://formsubmit.co) para os formulários — gratuito, sem conta
 - Hospedagem: **GitHub Pages** (estática)
 
@@ -32,11 +37,18 @@ Publicado em **https://lafaiat.com** via GitHub Pages (ver `CNAME`).
 ├── sobre-nos/                 # História, missão, visão e valores
 ├── trabalhe-conosco/          # Candidatura (formulário + anexo de currículo)
 ├── obrigado/                  # Página de agradecimento pós-envio
+├── sitemap.xml                # Mapa do site (7 URLs canônicas)
+├── robots.txt                 # Allow all + endereço do sitemap
 ├── assets/
 │   ├── css/main.css           # Folha de estilos única (compartilhada)
-│   ├── js/main.js             # Menu mobile + rolagem suave
+│   ├── css/fonts.css          # @font-face da Poppins auto-hospedada
+│   ├── css/tokens.css         # Design tokens (cores, tipografia, medidas)
+│   ├── fonts/                 # Poppins woff2 (latin, 400/500/600/800)
+│   ├── js/main.js             # Menu mobile + rolagem suave + Lucide
 │   ├── js/forms.js            # Validação dos formulários
+│   ├── js/lucide.min.js       # Lucide 0.469.0 (UMD, auto-hospedado)
 │   └── img/                   # Imagens (uma cópia de cada; marcas em img/marcas/)
+│                              # + versão .webp de cada uma (srcset nos 3 maiores)
 ├── favicon.ico
 └── CNAME                      # lafaiat.com
 ```
@@ -107,11 +119,11 @@ Procedimento correto:
 
 ```bash
 git add -A
-git status   # conferir: devem aparecer os 48 arquivos do site
+git status   # conferir: devem aparecer os 95 arquivos do site
 git commit   # só depois da conferência acima
 ```
 
-O `AUDIT-FIX-REPORT.md` **não** entra nesse total de 48 — ele só é commitado
+O `AUDIT-FIX-REPORT.md` **não** entra nesse total de 95 — ele só é commitado
 se houver decisão expressa para isso (ver o relatório, seção "Correções
 pós-revisão").
 

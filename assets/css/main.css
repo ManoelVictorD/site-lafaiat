@@ -1,24 +1,12 @@
 /* ==========================================================================
    L'Afaiat — folha de estilos única do site
-   HTML5 + CSS3 · Poppins (Google Fonts) · Font Awesome 6.1.0
+   HTML5 + CSS3 · Poppins (auto-hospedada, ver assets/css/fonts.css)
+   · Font Awesome 6.1.0 (ícones de marca) + Lucide (ícones de interface)
    Estrutura: /assets/css/main.css (compartilhada por todas as páginas)
+   Tokens (cores, tipografia, medidas): /assets/css/tokens.css — carregado
+   antes deste arquivo em todas as páginas; este arquivo consome as
+   variáveis e não repete valores literais de cor/raio/largura.
    ========================================================================== */
-
-:root {
-  --ink: #1a1a1a;            /* texto sobre fundo claro */
-  --body-text: #333333;      /* texto corrido sobre fundo claro */
-  --muted: #4d4d4d;          /* texto secundário sobre fundo claro (contraste ~7:1) */
-  --muted-light: #d8d8d8;    /* texto secundário sobre fundo escuro (contraste ~7:1) */
-  --line: #e0e0e0;           /* bordas sobre fundo claro */
-  --surface: #ffffff;
-  --surface-soft: #f5f5f5;
-  --dark: #141414;           /* rodapé / fundos escuros */
-  --dark-soft: #222222;
-  --error: #b00020;
-  --focus: #1a73e8;
-  --radius: 10px;
-  --max-width: 1080px;
-}
 
 * {
   margin: 0;
@@ -31,7 +19,7 @@ html {
 }
 
 body {
-  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   color: var(--body-text);
   background: var(--surface);
   min-height: 100vh;
@@ -79,9 +67,17 @@ a {
 
 /* --- Fundo escuro com a foto do desfile (todas as páginas) --- */
 .background {
+  /* Primeira declaração: fallback para navegadores sem image-set. */
   background:
     linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.6)),
     url("/assets/img/background.jpg") center / cover no-repeat;
+  /* Segunda declaração: WebP quando suportado, JPEG como fallback. */
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.6)),
+    image-set(
+      url("/assets/img/background.webp") type("image/webp"),
+      url("/assets/img/background.jpg") type("image/jpeg")
+    ) center / cover no-repeat;
   width: 100%;
   position: relative;
 }
@@ -150,6 +146,13 @@ a {
   line-height: 1;
 }
 
+/* --- Ícones Lucide (substituem <i data-lucide> por <svg>) --- */
+.lucide {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
 /* --- Botões --- */
 .btn {
   display: inline-block;
@@ -189,7 +192,7 @@ a {
   color: #ffffff;
 }
 
-.hero h3 {
+.hero .hero-kicker {
   font-size: 0.95rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -505,7 +508,8 @@ a {
   color: var(--body-text);
 }
 
-.contact-item i {
+.contact-item i,
+.contact-item svg.lucide {
   color: var(--muted);
 }
 

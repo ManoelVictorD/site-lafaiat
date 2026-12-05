@@ -10,7 +10,8 @@ feminina (Jundiaí — SP), em https://lafaiat.com.
 
 - **Site 100% estático**: HTML5 + CSS3 + JavaScript, sem build, sem
   dependências de servidor, sem `package.json`.
-- **48 arquivos** no repositório (contagem de `git ls-files`).
+- **95 arquivos** no repositório (contagem de arquivos após a P1,
+  sem o `AUDIT-FIX-REPORT.md`, que não é commitado).
 - **Hospedagem**: GitHub Pages. Push na branch `main` publica
   automaticamente. O domínio é configurado pelo arquivo `CNAME`
   (`lafaiat.com`). Não há etapa de build.
@@ -83,6 +84,19 @@ for o caso, a imagem em `assets/img/`).
 
 - **28 arquivos distintos** em `assets/img/` (12 na raiz + 16
   logotipos de marcas em `assets/img/marcas/`), sem duplicatas.
+- Cada imagem tem uma **versão WebP** ao lado do original
+  (`*.webp`, gerada com Pillow, qualidade 82 — 58% menor no total:
+  ~2,0 MB → ~0,84 MB). As páginas usam `<picture>` com
+  `<source type="image/webp">` e o arquivo original como fallback
+  (navegadores sem WebP continuam vendo a imagem).
+- Os 3 maiores fotos (`desfile-pb.jpg`, `desfile-pb-recorte.jpg`,
+  `valores.jpg`) têm ainda uma variante `-800.webp` e `srcset` com
+  `sizes` conforme a largura de exibição. O fundo do hero
+  (`background.jpg`) usa `image-set()` no CSS, com declaração JPEG
+  antes como fallback.
+- `og:image` continua apontando para o JPEG original (rastreadores de
+  redes sociais nem sempre aceitam WebP) e o `apple-touch-icon`
+  continua PNG.
 - Todas as imagens têm `alt` descritivo e `width`/`height`; as abaixo
   da dobra usam `loading="lazy"`.
 - `logotipo.png` é usado no cabeçalho, no rodapé e como
@@ -92,35 +106,54 @@ for o caso, a imagem em `assets/img/`).
 ## Acessibilidade e terceiros
 
 - Skip-link "Pular para o conteúdo" (`#content`) em todas as páginas;
-  menu mobile (hambúrguer) com `aria-expanded`/`aria-controls`;
+  menu mobile (hambúrguer) com `aria-expanded`/`aria-controls`,
+  fechamento com `Escape` devolvendo o foco ao botão;
   `aria-current="page"` no item corrente do menu; foco visível.
-- Contraste ~7:1 nas cores de texto (variáveis `--ink`, `--muted`,
-  `--muted-light` em `main.css`).
-- Fontes: **Poppins** (Google Fonts, pesos 400;500;600;800).
-  Ícones: **Font Awesome 6.1.0** via cdnjs, com verificação de
-  integridade SRI.
-- Links externos do site (além dos CDNs acima): Facebook e Instagram
-  da empresa, `wa.me/551146075155`, `mailto:contato@lafaiat.com` e
-  `tel:+551146075155`. O endereço é Av. Fernando Arens, 935 —
-  Jundiaí — SP.
+- Hierarquia de títulos: um único `h1` por página; o kicker do hero
+  ("Conheça a") é um `<p>`, não um título, para não quebrar a ordem.
+- Contraste ~7:1 nas cores de texto (tokens `--ink`, `--muted`,
+  `--muted-light` em `tokens.css`).
+- Formulários: `<label>` em todos os campos, `autocomplete`,
+  `aria-invalid` + `aria-describedby` nos erros (gerados por
+  `forms.js`), `role="alert"` no status do envio.
+- Fontes: **Poppins auto-hospedada** (`assets/fonts/`, woff2 latin,
+  pesos 400/500/600/800, `font-display: swap`) — nenhuma requisição
+  ao Google Fonts em tempo de execução (LGPD: o IP do visitante não
+  vai ao Google só para carregar a fonte).
+- Ícones: **Lucide 0.469.0** auto-hospedado (`assets/js/lucide.min.js`,
+  `data-lucide` + `createIcons()` em `main.js`) para os ícones de
+  interface (menu, telefone, e-mail, endereço); **Font Awesome 6.1.0**
+  via cdnjs, com SRI, mantido **só para os ícones de marca**
+  (Facebook, Instagram, WhatsApp — o Lucide não tem ícones de marca).
+  A remoção do Font Awesome é decisão do cliente (pendente).
+- Design tokens: `assets/css/tokens.css` é a fonte única da verdade
+  visual (cores, tipografia, raio, largura máxima); `main.css`
+  consome as variáveis. Padrão do arsenal (tokens compartilhados nas
+  superfícies web).
+- Links externos do site (além do CDN do Font Awesome): Facebook e
+  Instagram da empresa, `wa.me/551146075155`,
+  `mailto:contato@lafaiat.com` e `tel:+551146075155`. O endereço é
+  Av. Fernando Arens, 935 — Jundiaí — SP.
+- Passeio só por teclado em navegador real: **pendente** — não foi
+  possível nesta VM (sem navegador); ver `AUDIT-FIX-REPORT.md` (P1).
 
 ## Links externos — o que o verificador de links espera
 
 O CI verifica todos os links (locais e externos) com o lychee
-(`.github/workflows/ci.yml`). Duas exceções documentadas em
+(`.github/workflows/ci.yml`). Uma exceção documentada em
 `.lycheeignore`:
 
-- Os `preconnect` nus `https://fonts.googleapis.com` e
-  `https://fonts.gstatic.com` retornam **404 por definição** — são
-  dicas de pré-conexão, não páginas. A URL real da folha de estilos
-  (`fonts.googleapis.com/css2?...`) é verificada normalmente.
 - `mailto:` e `tel:` não são verificáveis por um checador de links.
+
+As fontes são auto-hospedadas desde a P1 — não há mais links ao
+Google Fonts no site (as exclusões antigas dos `preconnect` nus
+foram removidas do `.lycheeignore` junto com os links).
 
 Verificado em 2026-12-05: todos os links locais resolvem (nenhum
 arquivo faltando, âncoras `#content` existem em todas as páginas) e
 os externos retornam 2xx/3xx após redirecionamentos (cdnjs 200,
-Google Fonts 200, FormSubmit 200, wa.me → 200, Facebook/Instagram →
-200 via página de login). A exceção é `lafaiat.com`, que não responde
+FormSubmit 200, wa.me → 200, Facebook/Instagram → 200 via página de
+login). A exceção é `lafaiat.com`, que não responde
 a partir desta VM (proxy) — verificação inconclusiva aqui, não é
 prova de indisponibilidade; o CI (runner do GitHub) verifica o site
 no ar normalmente.
@@ -144,12 +177,39 @@ no ar normalmente.
   `recommended` é aplicado; sem essa regra o site passa com 0 erros.
 - `.lycheeignore` — ver a seção "Links externos" acima.
 
+## P1 (2026-12-05, arsenal)
+
+- **SEO**: `sitemap.xml` (7 URLs canônicas), `robots.txt` e JSON-LD
+  (`Organization`) em todas as páginas — ver a seção "SEO" acima.
+- **Imagens**: WebP + `srcset`/`image-set` com fallback para o
+  original — ver a seção "Imagens" acima.
+- **Fontes auto-hospedadas**: Poppins woff2 em `assets/fonts/` +
+  `assets/css/fonts.css`; nenhuma requisição ao Google Fonts.
+- **Design tokens + Lucide**: `assets/css/tokens.css` e Lucide
+  0.469.0 auto-hospedado; Font Awesome mantido só para ícones de
+  marca (decisão do cliente pendente).
+- **Acessibilidade**: hierarquia de títulos corrigida (kicker do hero
+  virou `<p>`), fechamento do menu mobile com `Escape`, associação de
+  erros do formulário já existente (`aria-describedby`); passeio só
+  por teclado em navegador real pendente (sem navegador nesta VM).
+- **CI**: o job `validate` (html-validate + lychee) já existia no P0.
+  Job `lighthouse` novo: serve o site localmente no runner
+  (`python3 -m http.server`) e audita as 6 páginas principais com
+  `treosh/lighthouse-ci-action@v12`, sem budgets — relata os scores
+  (artefato + link público temporário) sem quebrar o CI por flutuação.
+  Verificado localmente antes do push (Chrome 161 nesta VM):
+  home 94/96/96/100, contato 100/96/96/100, portfolio 93/96/96/100,
+  sobre-nos 79/96/96/100 (performance/acessibilidade/boas
+  práticas/SEO). Os 96 de acessibilidade/boas práticas no local são
+  artefato da VM (o proxy bloqueia o cdnjs do Font Awesome para o
+  Chrome, o que derruba `errors-in-console` e `target-size`); no
+  runner do CI o CDN carrega normalmente.
+
 ## Deliberadamente ausente
 
 - **Sem `LICENSE`**: site comercial da L'Afaiat — todos os direitos
   reservados. Não é código aberto.
 - **Sem `package.json`**: não há testes JS versionados nem build; o
   CI usa `npx`/Actions diretamente.
-- **Sem `sitemap.xml`, `robots.txt` e JSON-LD**: previstos para a
-  fase P1, fora do escopo desta fundação.
 - **Sem backend**: ver "Formulários" — o envio depende do FormSubmit.
+- **Sem analytics nem monitoramento de uptime**: P2 (transversal).

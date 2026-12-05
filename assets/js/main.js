@@ -1,11 +1,18 @@
 /* ==========================================================================
    L'Afaiat — scripts do site
    - Menu mobile (hambúrguer)
+   - Ícones Lucide (data-lucide) — carregados com defer; a troca por SVG
+     acontece no DOMContentLoaded, depois que o script chega.
    - Rolagem suave: SOMENTE para âncoras internas cujo alvo existe na página.
      Links de navegação entre páginas e botões nunca são interceptados.
    ========================================================================== */
 (function () {
   'use strict';
+
+  /* --- Ícones Lucide --- */
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.lucide) lucide.createIcons();
+  });
 
   /* --- Menu mobile --- */
   var toggle = document.querySelector('.nav-toggle');
@@ -24,6 +31,16 @@
         nav.classList.remove('is-open');
         toggle.setAttribute('aria-expanded', 'false');
         toggle.setAttribute('aria-label', 'Abrir menu');
+      }
+    });
+
+    // Fecha o menu com Escape e devolve o foco ao botão (teclado)
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Abrir menu');
+        toggle.focus();
       }
     });
   }

@@ -1,0 +1,35 @@
+/* ==========================================================================
+   L'Afaiat — design tokens (fonte única da verdade visual do site)
+   Padrão do arsenal: um arquivo de tokens compartilhado pelas superfícies
+   web. `main.css` consome estas variáveis; nenhuma cor, raio ou largura
+   máxima deve ser repetida como valor literal fora daqui.
+   Carregado antes de `main.css` em todas as páginas.
+   Contraste verificado (a11yproject/WCAG): --muted sobre branco ~7:1,
+   --muted-light sobre escuro ~7:1 — ambos passam AAA.
+   ========================================================================== */
+
+:root {
+  /* --- Tipografia --- */
+  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* --- Cores: texto e superfícies claras --- */
+  --ink: #1a1a1a;            /* texto sobre fundo claro */
+  --body-text: #333333;      /* texto corrido sobre fundo claro */
+  --muted: #4d4d4d;          /* texto secundário sobre fundo claro (contraste ~7:1) */
+  --muted-light: #d8d8d8;    /* texto secundário sobre fundo escuro (contraste ~7:1) */
+  --line: #e0e0e0;           /* bordas sobre fundo claro */
+  --surface: #ffffff;
+  --surface-soft: #f5f5f5;
+
+  /* --- Cores: fundos escuros --- */
+  --dark: #141414;           /* rodapé / fundos escuros */
+  --dark-soft: #222222;
+
+  /* --- Cores: estados --- */
+  --error: #b00020;
+  --focus: #1a73e8;
+
+  /* --- Medidas --- */
+  --radius: 10px;
+  --max-width: 1080px;
+}

@@ -14,18 +14,45 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/assets/img/logotipo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/fonts.css">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css" integrity="sha512-10/jx2EXwxxWqCLX/hHth/vu2KY3jCF70dCQB8TSgNjbCVAC/8vai53GfMDrO2Emgwccf2pJqxct9ehpzG+MTw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "L'Afaiat",
+      "url": "https://lafaiat.com/",
+      "logo": "https://lafaiat.com/assets/img/logotipo.png",
+      "description": "Confecção private label de moda feminina em Jundiaí — SP. Da criação à produção, transformamos sonhos em realidade.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Fernando Arens, 935",
+        "addressLocality": "Jundiaí",
+        "addressRegion": "SP",
+        "addressCountry": "BR"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+55-11-4607-5155",
+        "email": "contato@lafaiat.com",
+        "contactType": "customer service",
+        "availableLanguage": "Portuguese"
+      },
+      "sameAs": [
+        "https://www.facebook.com/lafaiat.confeccoes/",
+        "https://www.instagram.com/lafaiat.confeccoes/"
+      ]
+    }
+    </script>
 </head>
 <body>
     <a href="#content" class="skip-link">Pular para o conteúdo</a>
     <div class="background">
         <header class="site-header">
-            <a class="logo" href="/" aria-label="L'Afaiat — Página inicial"><img src="/assets/img/logotipo.png" alt="L'Afaiat" width="200" height="200"></a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+            <a class="logo" href="/" aria-label="L'Afaiat — Página inicial"><picture><source srcset="/assets/img/logotipo.webp" type="image/webp"><img src="/assets/img/logotipo.png" alt="L'Afaiat" width="200" height="200"></picture></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menu"><i data-lucide="menu" aria-hidden="true"></i></button>
             <nav id="primary-nav" aria-label="Navegação principal">
                 <ul>
                     <li><a href="/" aria-current="page">Início</a></li>
@@ -38,7 +65,7 @@
             <a class="btn btn-contact" href="/contato/">Entre em contato</a>
         </header>
         <div class="hero">
-            <h3>Conheça a</h3>
+            <p class="hero-kicker">Conheça a</p>
             <h1>L'Afaiat</h1>
             <p>Da criação à produção, a L'Afaiat transforma sonhos em realidade.</p>
             <div class="redes-social">
@@ -70,7 +97,10 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-brand">
-                <img src="/assets/img/logotipo.png" alt="L'Afaiat" width="200" height="200" loading="lazy">
+                <picture>
+                    <source srcset="/assets/img/logotipo.webp" type="image/webp">
+                    <img src="/assets/img/logotipo.png" alt="L'Afaiat" width="200" height="200" loading="lazy">
+                </picture>
                 <p>Confecção private label de moda feminina em Jundiaí — SP.</p>
             </div>
             <nav class="footer-nav" aria-label="Links do rodapé">
@@ -97,6 +127,7 @@
         </div>
         <p class="copyright">&copy; 2026 L'Afaiat. Todos os direitos reservados.</p>
     </footer>
+    <script src="/assets/js/lucide.min.js" defer></script>
     <script src="/assets/js/main.js"></script>
 </body>
 </html>

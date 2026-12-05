@@ -1,0 +1,41 @@
+/* ==========================================================================
+   L'Afaiat — fontes auto-hospedadas (Poppins)
+   Baixadas via Google Webfonts Helper (gwfh.mranftl.com), subset latin,
+   formato woff2 — nenhuma requisição a fonts.googleapis.com /
+   fonts.gstatic.com em tempo de execução (LGPD: sem envio de IP ao
+   Google só para carregar a fonte). Pesos usados no site: 400, 500,
+   600 e 800. `font-display: swap` evita texto invisível enquanto a
+   fonte carrega.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/poppins-v24-latin-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/poppins-v24-latin-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/poppins-v24-latin-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/poppins-v24-latin-800.woff2") format("woff2");
+}

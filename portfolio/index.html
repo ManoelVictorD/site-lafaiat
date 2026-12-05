@@ -14,18 +14,45 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/assets/img/logotipo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/fonts.css">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css" integrity="sha512-10/jx2EXwxxWqCLX/hHth/vu2KY3jCF70dCQB8TSgNjbCVAC/8vai53GfMDrO2Emgwccf2pJqxct9ehpzG+MTw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "L'Afaiat",
+      "url": "https://lafaiat.com/",
+      "logo": "https://lafaiat.com/assets/img/logotipo.png",
+      "description": "Confecção private label de moda feminina em Jundiaí — SP. Da criação à produção, transformamos sonhos em realidade.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Fernando Arens, 935",
+        "addressLocality": "Jundiaí",
+        "addressRegion": "SP",
+        "addressCountry": "BR"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+55-11-4607-5155",
+        "email": "contato@lafaiat.com",
+        "contactType": "customer service",
+        "availableLanguage": "Portuguese"
+      },
+      "sameAs": [
+        "https://www.facebook.com/lafaiat.confeccoes/",
+        "https://www.instagram.com/lafaiat.confeccoes/"
+      ]
+    }
+    </script>
 </head>
 <body>
     <a href="#content" class="skip-link">Pular para o conteúdo</a>
     <div class="background">
         <header class="site-header">
-            <a class="logo" href="/" aria-label="L'Afaiat — Página inicial"><img src="/assets/img/logotipo.png" alt="L'Afaiat" width="200" height="200"></a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+            <a class="logo" href="/" aria-label="L'Afaiat — Página inicial"><picture><source srcset="/assets/img/logotipo.webp" type="image/webp"><img src="/assets/img/logotipo.png" alt="L'Afaiat" width="200" height="200"></picture></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menu"><i data-lucide="menu" aria-hidden="true"></i></button>
             <nav id="primary-nav" aria-label="Navegação principal">
                 <ul>
                     <li><a href="/">Início</a></li>
@@ -45,67 +72,115 @@
             <div class="content-box">
                 <div class="portfolio-grid">
                     <figure>
-                        <img src="/assets/img/marcas/slou.png" alt="Logotipo Slou" width="1426" height="426" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/slou.webp" type="image/webp">
+                            <img src="/assets/img/marcas/slou.png" alt="Logotipo Slou" width="1426" height="426" loading="lazy">
+                        </picture>
                         <figcaption>Slou</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/bruna-romanini.png" alt="Logotipo Bruna Romanini" width="320" height="31" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/bruna-romanini.webp" type="image/webp">
+                            <img src="/assets/img/marcas/bruna-romanini.png" alt="Logotipo Bruna Romanini" width="320" height="31" loading="lazy">
+                        </picture>
                         <figcaption>Bruna Romanini</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/carol-bassi.png" alt="Logotipo Carol Bassi" width="451" height="112" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/carol-bassi.webp" type="image/webp">
+                            <img src="/assets/img/marcas/carol-bassi.png" alt="Logotipo Carol Bassi" width="451" height="112" loading="lazy">
+                        </picture>
                         <figcaption>Carol Bassi</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/paola-giacomeli.png" alt="Logotipo Paola Giacomeli" width="337" height="100" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/paola-giacomeli.webp" type="image/webp">
+                            <img src="/assets/img/marcas/paola-giacomeli.png" alt="Logotipo Paola Giacomeli" width="337" height="100" loading="lazy">
+                        </picture>
                         <figcaption>Paola Giacomeli</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/lancini.png" alt="Logotipo Lancini" width="225" height="225" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/lancini.webp" type="image/webp">
+                            <img src="/assets/img/marcas/lancini.png" alt="Logotipo Lancini" width="225" height="225" loading="lazy">
+                        </picture>
                         <figcaption>Lancini</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/tig.png" alt="Logotipo Tig" width="311" height="162" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/tig.webp" type="image/webp">
+                            <img src="/assets/img/marcas/tig.png" alt="Logotipo Tig" width="311" height="162" loading="lazy">
+                        </picture>
                         <figcaption>Tig</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/carmim.png" alt="Logotipo Carmim" width="718" height="410" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/carmim.webp" type="image/webp">
+                            <img src="/assets/img/marcas/carmim.png" alt="Logotipo Carmim" width="718" height="410" loading="lazy">
+                        </picture>
                         <figcaption>Carmim</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/publik.jpg" alt="Logotipo Publik" width="269" height="188" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/publik.webp" type="image/webp">
+                            <img src="/assets/img/marcas/publik.jpg" alt="Logotipo Publik" width="269" height="188" loading="lazy">
+                        </picture>
                         <figcaption>Publik</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/mabo.png" alt="Logotipo Mabô" width="837" height="272" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/mabo.webp" type="image/webp">
+                            <img src="/assets/img/marcas/mabo.png" alt="Logotipo Mabô" width="837" height="272" loading="lazy">
+                        </picture>
                         <figcaption>Mabô</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/ana-hickmann.png" alt="Logotipo Ana Hickmann" width="1889" height="316" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/ana-hickmann.webp" type="image/webp">
+                            <img src="/assets/img/marcas/ana-hickmann.png" alt="Logotipo Ana Hickmann" width="1889" height="316" loading="lazy">
+                        </picture>
                         <figcaption>Ana Hickmann</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/lolitta.png" alt="Logotipo Lolitta" width="165" height="148" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/lolitta.webp" type="image/webp">
+                            <img src="/assets/img/marcas/lolitta.png" alt="Logotipo Lolitta" width="165" height="148" loading="lazy">
+                        </picture>
                         <figcaption>Lolitta</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/bobo.png" alt="Logotipo Bobô" width="852" height="293" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/bobo.webp" type="image/webp">
+                            <img src="/assets/img/marcas/bobo.png" alt="Logotipo Bobô" width="852" height="293" loading="lazy">
+                        </picture>
                         <figcaption>Bobô</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/cori.png" alt="Logotipo Cori" width="225" height="225" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/cori.webp" type="image/webp">
+                            <img src="/assets/img/marcas/cori.png" alt="Logotipo Cori" width="225" height="225" loading="lazy">
+                        </picture>
                         <figcaption>Cori</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/lilly-sarti.png" alt="Logotipo Lilly Sarti" width="272" height="185" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/lilly-sarti.webp" type="image/webp">
+                            <img src="/assets/img/marcas/lilly-sarti.png" alt="Logotipo Lilly Sarti" width="272" height="185" loading="lazy">
+                        </picture>
                         <figcaption>Lilly Sarti</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/daslu.png" alt="Logotipo Daslu" width="148" height="148" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/daslu.webp" type="image/webp">
+                            <img src="/assets/img/marcas/daslu.png" alt="Logotipo Daslu" width="148" height="148" loading="lazy">
+                        </picture>
                         <figcaption>Daslu</figcaption>
                     </figure>
                     <figure>
-                        <img src="/assets/img/marcas/canal.png" alt="Logotipo Canal" width="360" height="120" loading="lazy">
+                        <picture>
+                            <source srcset="/assets/img/marcas/canal.webp" type="image/webp">
+                            <img src="/assets/img/marcas/canal.png" alt="Logotipo Canal" width="360" height="120" loading="lazy">
+                        </picture>
                         <figcaption>Canal</figcaption>
                     </figure>
                 </div>
@@ -114,11 +189,17 @@
                     <p>Da modelagem à passarela: peças produzidas pela L'Afaiat em desfile.</p>
                     <div class="galeria-desfiles">
                         <figure>
-                            <img src="/assets/img/desfile-pb.jpg" alt="Desfile em preto e branco: fila de modelos na passarela vestindo ternos de alfaiataria da coleção L'Afaiat" width="1366" height="768" loading="lazy">
+                            <picture>
+                                <source srcset="/assets/img/desfile-pb-800.webp 800w, /assets/img/desfile-pb.webp 1366w" sizes="(max-width: 768px) 100vw, 440px" type="image/webp">
+                                <img src="/assets/img/desfile-pb.jpg" alt="Desfile em preto e branco: fila de modelos na passarela vestindo ternos de alfaiataria da coleção L'Afaiat" width="1366" height="768" loading="lazy">
+                            </picture>
                             <figcaption>Desfile em preto e branco</figcaption>
                         </figure>
                         <figure>
-                            <img src="/assets/img/desfile-pb-recorte.jpg" alt="Detalhe do desfile em preto e branco: modelo em primeiro plano com terno de alfaiataria da coleção L'Afaiat" width="1366" height="768" loading="lazy">
+                            <picture>
+                                <source srcset="/assets/img/desfile-pb-recorte-800.webp 800w, /assets/img/desfile-pb-recorte.webp 1366w" sizes="(max-width: 768px) 100vw, 440px" type="image/webp">
+                                <img src="/assets/img/desfile-pb-recorte.jpg" alt="Detalhe do desfile em preto e branco: modelo em primeiro plano com terno de alfaiataria da coleção L'Afaiat" width="1366" height="768" loading="lazy">
+                            </picture>
                             <figcaption>Detalhe do desfile</figcaption>
                         </figure>
                     </div>
@@ -129,7 +210,10 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-brand">
-                <img src="/assets/img/logotipo.png" alt="L'Afaiat" width="200" height="200" loading="lazy">
+                <picture>
+                    <source srcset="/assets/img/logotipo.webp" type="image/webp">
+                    <img src="/assets/img/logotipo.png" alt="L'Afaiat" width="200" height="200" loading="lazy">
+                </picture>
                 <p>Confecção private label de moda feminina em Jundiaí — SP.</p>
             </div>
             <nav class="footer-nav" aria-label="Links do rodapé">
@@ -156,6 +240,7 @@
         </div>
         <p class="copyright">&copy; 2026 L'Afaiat. Todos os direitos reservados.</p>
     </footer>
+    <script src="/assets/js/lucide.min.js" defer></script>
     <script src="/assets/js/main.js"></script>
 </body>
 </html>
