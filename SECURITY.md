@@ -65,6 +65,11 @@ sem build e sem dependências de servidor), publicado no GitHub Pages:
   GitHub Pages não oferece. Se o analytics (Plausible/Umami) for ativado
   um dia, a instância precisa ser liberada na CSP (ver
   `docs/analytics.md`).
+- Branch `main` protegida (2026-12-06): force-push e deleção bloqueados;
+  PRs só entram com os 4 jobs do CI verdes (status checks obrigatórios,
+  `strict`). Não há exigência de PR para push direto: o mantenedor
+  (admin) continua podendo pushar direto, e o fluxo de push via API
+  segue funcionando — verificado por push após a ativação.
 
 Fora de escopo: o conteúdo editorial do site, a caixa de e-mail
 `contato@lafaiat.com` e a conta do FormSubmit — esses são gerenciados
