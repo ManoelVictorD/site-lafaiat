@@ -12,3 +12,12 @@
 # (@lafaiat.confeccoes). Adicionado após a primeira execução do CI
 # (2026-12-05), que falhou com 8 erros 429 — todos neste mesmo link.
 ^https://www\.instagram\.com/
+
+# FormSubmit — o endpoint do formulário (action) só aceita POST; um GET
+# nele retorna 521 (Cloudflare) tanto nos runners quanto em fetch
+# externo — não é link quebrado. Verificado em 2026-12-06 (pente fino
+# final): o CI falhou 3× seguidas só por este URL (2 erros 521, um em
+# contato/index.html e um em trabalhe-conosco/index.html). O envio do
+# formulário continua sendo POST e é testado pelo procedimento de ativação
+# do README ("Formulários").
+^https://formsubmit\.co/
