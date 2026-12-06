@@ -74,3 +74,20 @@ sem build e sem dependências de servidor), publicado no GitHub Pages:
 Fora de escopo: o conteúdo editorial do site, a caixa de e-mail
 `contato@lafaiat.com` e a conta do FormSubmit — esses são gerenciados
 pela L'Afaiat fora deste repositório.
+
+## Resposta a incidente
+
+Se uma vulnerabilidade ou incidente for encontrado neste repositório:
+
+1. **Quem age:** Manoel Victor Duarte (mantenedor) — ou quem ele designar,
+   em conjunto com a L'Afaiat quando o conteúdo do site estiver envolvido.
+2. **Conter:** revogar o segredo/credencial afetado imediatamente (se houver);
+   reverter o commit problemático; se o site estiver afetado, corrigir na
+   `main` (o Pages republica no push).
+3. **Prazo:** vulnerabilidade confirmada de severidade alta/crítica — correção
+   em até **24h**; confirmação de recebimento do reporte em até **72h**
+   (ver "Como reportar uma vulnerabilidade" acima).
+4. **Comunicar:** avisar quem reportou e, se houver visitante afetado,
+   comunicar pelo canal do reporte; registrar a correção no CHANGELOG.md.
+5. **Registrar:** post-mortem curto no CHANGELOG.md (o que aconteceu, causa,
+   correção, como evitar de novo).

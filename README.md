@@ -131,3 +131,14 @@ pós-revisão").
 
 Site comercial da L'Afaiat — **todos os direitos reservados**. Não há licença de
 código aberto neste repositório.
+
+## Próximos passos
+
+- Confirmar a ativação do FormSubmit (e-mail de confirmação para
+  `contato@lafaiat.com`) para que os envios dos formulários cheguem
+  — sem essa confirmação, os envios não chegam (ver "Formulários").
+- Decidir sobre validação de anexo no servidor: hoje a checagem do PDF
+  (só PDF, máx. 2 MB) é só no navegador; garantia no servidor exigiria
+  um backend próprio ou um serviço com validação de anexo.
+- Manter as Actions do CI atualizadas via Dependabot (revisão semanal) e o
+  Scorecard acompanhado (workflow `scorecard.yml`).
