@@ -51,6 +51,20 @@ sem build e sem dependências de servidor), publicado no GitHub Pages:
   Awesome 6.1.0 (cdnjs, com verificação de integridade SRI). Falhas
   nessas bibliotecas devem ser reportadas aos respectivos projetos;
   se afetarem este site, reporte aqui também para atualizarmos a versão.
+- **Camadas adicionais (2026-12-06):** Content-Security-Policy via
+  `<meta>` em todas as 13 páginas (as páginas legadas de redirecionamento
+  usam hash SHA-256 para o script inline de `location.replace`) e
+  `Referrer-Policy: strict-origin-when-cross-origin` via `<meta>`.
+  CodeQL com queries `security-extended`; todas as Actions do CI estão
+  pinadas por hash de commit (com a tag em comentário) e os jobs rodam
+  com permissões mínimas (`contents: read` no workflow;
+  `security-events: write` só no job codeql). Limitação conhecida:
+  `X-Content-Type-Options`, `Permissions-Policy`,
+  `Strict-Transport-Security` e `frame-ancestors`/`X-Frame-Options` não
+  podem ser definidos via `<meta>` — só por header HTTP real, que o
+  GitHub Pages não oferece. Se o analytics (Plausible/Umami) for ativado
+  um dia, a instância precisa ser liberada na CSP (ver
+  `docs/analytics.md`).
 
 Fora de escopo: o conteúdo editorial do site, a caixa de e-mail
 `contato@lafaiat.com` e a conta do FormSubmit — esses são gerenciados
