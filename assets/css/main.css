@@ -263,7 +263,7 @@ a {
 .content-box {
   background: var(--surface);
   color: var(--body-text);
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
   max-width: 960px;
   width: calc(100% - 2rem);
@@ -320,7 +320,7 @@ a {
 .section .image img {
   display: block;
   width: 100%;
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
 }
 
 .section h3 {
@@ -336,7 +336,7 @@ a {
 .nossa-historia-figure img {
   display: block;
   width: 100%;
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
 }
 
 .nossa-historia-figure figcaption {
@@ -359,7 +359,7 @@ a {
 .feature-card {
   background: var(--surface-soft);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
   padding: 1.75rem;
   display: flex;
   flex-direction: column;
@@ -386,7 +386,7 @@ a {
 .post {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
   overflow: hidden;
   margin-bottom: 2rem;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
@@ -441,7 +441,7 @@ a {
 .portfolio-grid figure {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
   padding: 1.5rem 1rem;
   display: flex;
   flex-direction: column;
@@ -484,7 +484,7 @@ a {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
 }
 
 .galeria-desfiles figcaption {
@@ -733,7 +733,7 @@ a {
     order: 4;
     flex-basis: 100%;
     background: rgba(0, 0, 0, 0.92);
-    border-radius: var(--radius);
+    border-radius: var(--radius-md);
     padding: 0.5rem 0;
   }
 

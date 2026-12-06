@@ -25,6 +25,7 @@ jobs:
         run: |
           node --check assets/js/main.js
           node --check assets/js/forms.js
+          node --check assets/js/analytics.js
 
       - name: Validar HTML
         # Regras em .htmlvalidate.json. A única regra desligada é
