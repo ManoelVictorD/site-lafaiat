@@ -15,6 +15,34 @@ feminina (Jundiaí — SP), em https://lafaiat.com.
 - **Hospedagem**: GitHub Pages. Push na branch `main` publica
   automaticamente. O domínio é configurado pelo arquivo `CNAME`
   (`lafaiat.com`). Não há etapa de build.
+- **`.nojekyll` (vazio, na raiz — P3-08)**: desliga o processamento
+  Jekyll do Pages. Sem ele, o Pages ignora diretórios com ponto
+  (como `.well-known/`) e o `security.txt` nunca iria ao ar. O
+  site não usa templating Jekyll (nenhum `{{`/`{%` no HTML), então
+  nada muda na renderização. **Não remover.**
+- **CSP (P3-08)**: Content-Security-Policy via `<meta>` nas 13
+  páginas HTML (única forma no GitHub Pages, que não permite
+  headers customizados). Páginas principais:
+  `default-src 'self'; script-src 'self'; style-src 'self'
+  https://cdnjs.cloudflare.com; font-src 'self'
+  https://cdnjs.cloudflare.com; img-src 'self'; connect-src 'self';
+  form-action https://formsubmit.co; object-src 'none'; base-uri
+  'self'; upgrade-insecure-requests`. Páginas de redirecionamento:
+  mesma base, sem cdnjs/FormSubmit, e `script-src` com o hash
+  sha256 do script inline de redirecionamento. JSON-LD não precisa
+  de hash/nonce (bloco de dados, não executado). Limitação conhecida:
+  `frame-ancestors` é ignorado em CSP via `<meta>` — não há como
+  enviar o header no Pages.
+- **`security.txt` (P3-08)**: `.well-known/security.txt` com
+  `Contact: mailto:contato@lafaiat.com`, `Expires` de 1 ano e
+  `Preferred-Languages: pt-BR`. Renovar o `Expires` ao renovar.
+- **Formulários (P3-09)**: POST nativo ao FormSubmit, sem
+  JavaScript no envio. Se o FormSubmit estiver fora do ar, o
+  navegador mostra a página de erro; ao voltar com "Voltar", o
+  usuário vê a nota `.form-fallback` (revelada pelo `forms.js` no
+  submit válido) com e-mail e WhatsApp diretos. Trocar o POST por
+  `fetch` foi avaliado e REJEITADO: mudaria redirect, autoresposta
+  e upload de anexo do FormSubmit.
 - **Idioma**: `lang="pt-BR"` em todas as páginas.
 
 ## Páginas

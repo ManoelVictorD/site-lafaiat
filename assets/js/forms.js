@@ -112,6 +112,21 @@
           status.hidden = false;
         }
         firstInvalid.focus();
+        return;
+      }
+
+      /* P3-09 — fallback do FormSubmit (mínimo e seguro): o envio
+         continua sendo o POST nativo ao FormSubmit, sem nenhuma
+         mudança no fluxo quando ele funciona. Se o serviço estiver
+         fora do ar, o navegador mostra a página de erro e o usuário
+         volta com "Voltar" — aí esta nota já está visível, com o
+         e-mail e o WhatsApp diretos. Detectar a falha de outro
+         jeito exigiria trocar o POST por fetch (muda redirect,
+         autoresposta e upload de anexo do FormSubmit), por isso
+         NÃO foi feito: risco maior que o benefício. */
+      var fallback = form.querySelector('.form-fallback');
+      if (fallback) {
+        fallback.hidden = false;
       }
     });
   }

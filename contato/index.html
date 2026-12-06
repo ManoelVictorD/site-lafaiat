@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self'; connect-src 'self'; form-action https://formsubmit.co; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
     <title>Contato | L'Afaiat — Confecção Private Label</title>
     <meta name="description" content="Fale com a L'Afaiat: telefone (11) 4607-5155, e-mail contato@lafaiat.com, Av. Fernando Arens, 935 — Jundiaí — SP. Envie sua mensagem pelo formulário.">
     <meta property="og:title" content="Contato | L'Afaiat — Confecção Private Label">
@@ -95,7 +96,7 @@
                     <input type="hidden" name="_template" value="table">
                     <input type="hidden" name="_next" value="https://lafaiat.com/obrigado/">
                     <input type="hidden" name="_autoresponse" value="Obrigado por entrar em contato com a L'Afaiat! Recebemos sua mensagem e retornaremos em breve.">
-                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
 
                     <p class="form-status" role="alert" hidden></p>
 
@@ -124,6 +125,8 @@
                     <div class="form-actions">
                         <button class="btn" type="submit">Enviar</button>
                     </div>
+
+                    <p class="form-hint form-fallback" hidden>Se o envio não concluir (por exemplo, se o serviço de envio estiver fora do ar), escreva direto para <a href="mailto:contato@lafaiat.com">contato@lafaiat.com</a> ou chame no <a href="https://wa.me/551146075155" target="_blank" rel="noopener">WhatsApp (11) 4607-5155</a>.</p>
                 </form>
             </div>
         </main>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self'; connect-src 'self'; form-action https://formsubmit.co; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
     <title>Trabalhe Conosco | L'Afaiat — Confecção Private Label</title>
     <meta name="description" content="Junte-se à equipe L'Afaiat. Envie seu currículo e conte-nos como você pode contribuir para a nossa jornada de inovação e excelência.">
     <meta property="og:title" content="Trabalhe Conosco | L'Afaiat — Confecção Private Label">
@@ -75,7 +76,7 @@
                     <input type="hidden" name="_template" value="table">
                     <input type="hidden" name="_next" value="https://lafaiat.com/obrigado/">
                     <input type="hidden" name="_autoresponse" value="Obrigado por enviar sua candidatura! Recebemos seus dados e entraremos em contato caso seu perfil seja compatível com nossas vagas. — L'Afaiat">
-                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
 
                     <p class="form-status" role="alert" hidden></p>
 
@@ -109,6 +110,8 @@
                     <div class="form-actions">
                         <button class="btn" type="submit">Enviar Candidatura</button>
                     </div>
+
+                    <p class="form-hint form-fallback" hidden>Se o envio não concluir (por exemplo, se o serviço de envio estiver fora do ar), escreva direto para <a href="mailto:contato@lafaiat.com">contato@lafaiat.com</a> ou chame no <a href="https://wa.me/551146075155" target="_blank" rel="noopener">WhatsApp (11) 4607-5155</a>.</p>
                 </form>
             </div>
         </main>

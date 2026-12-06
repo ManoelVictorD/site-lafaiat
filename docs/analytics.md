@@ -44,8 +44,16 @@ edição auto-hospedável gratuita; subir um deles é pré-requisito.
 4. **Testar**: abrir o site, confirmar no painel que as visitas
    aparecem e conferir no DevTools que só há requisições para a
    instância configurada (nenhum terceiro novo).
-5. **Se um dia houver CSP**: liberar a origem da instância no
-   `script-src` (hoje o site não tem CSP — ver P1).
+5. **Liberar a instância na CSP (obrigatório — P3-08, 2026-12-06):**
+   o site agora tem Content-Security-Policy via `<meta>` em todas
+   as páginas, e ela NÃO inclui a origem da instância (não existia
+   quando a CSP foi escrita). Sem este passo o script de analytics
+   é bloqueado e nada é medido. Nas 7 páginas principais, trocar
+   `script-src 'self'` por `script-src 'self' https://<sua-instancia>`
+   e `connect-src 'self'` por
+   `connect-src 'self' https://<sua-instancia>` (mesma origem do
+   `scriptUrl`; nada mais). As 6 páginas de redirecionamento não
+   carregam o `analytics.js` e não precisam mudar.
 
 ## Por que Plausible/Umami (LGPD)
 
