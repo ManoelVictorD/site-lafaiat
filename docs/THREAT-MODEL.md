@@ -35,31 +35,31 @@ empresa e às candidatas.
 | **Links quebrados ou destino trocado** | A visitante clica e cai em outro lugar (ou em 404) | Lychee no CI verifica todos os links a cada push (exclusões documentadas em `.lycheeignore`) |
 | **Site fora do ar** (domínio, Pages, DNS) | A vitrine some | Monitor de uptime a cada 6 h (abre issue quando o site não responde 200). O domínio `lafaiat.com` está fora do ar desde 06/12 por DNS/TLS no registrador — causa conhecida, ação do responsável, fora do repositório. Reconfirmado ao vivo em 09/12: `http://lafaiat.com/` continua servindo a página "Parked Domain name on Hostinger DNS system" e `https://lafaiat.com/` não responde (HTTP 000 no monitor) — o monitor falha corretamente, porque o site está fora do ar no domínio canônico |
 
-## Licença — ausente por decisão (não é gap)
+## Licença — proprietária (não é código aberto)
 
-O repositório **não tem `LICENSE` de propósito**: é o site de uma
-empresa cliente (L'Afaiat), não um projeto aberto do Manoel. O código
-não é licenciado para reuso público — a ausência da licença é a
-proteção padrão (todos os direitos reservados). Por isso o Scorecard
-`LicenseID` fica aberto aqui, e fica aberto por decisão: adicionar
-uma licença MIT seria entregar o código do site da cliente como
-aberto, o que não foi combinado. Se a cliente pedir uma licença um
-dia, ela é adicionada — até lá, a ausência é intencional e registrada.
+O repositório tem um arquivo `LICENSE` **proprietário** (não MIT, não
+Apache): é o site de uma empresa cliente (L'Afaiat), não um projeto
+aberto do Manoel. O código não é licenciado para reuso público —
+"Copyright (c) 2026 L'Afaiat. Todos os direitos reservados." A licença
+proprietária foi adicionada em 09/12/2026 por ordem do Manoel
+(resolução da auditoria dupla de 09/12, frente 4) para fechar o alerta
+Scorecard `LicenseID` #2 **sem** entregar o código da cliente como
+aberto — uma licença MIT faria exatamente isso, e não foi combinada.
 
-- Reconfirmado na auditoria dupla de 09/12/2026: o alerta Scorecard
-  `LicenseID` #2 continua aberto por esta decisão — **não é gap**. A
-  passada 1 o listou como gap sem ler esta seção; a "correção"
-  (adicionar `LICENSE` MIT) exigiria decisão do Manoel e acordo da
-  cliente, e não foi feita. Também confirmado ao vivo em 09/12 que
-  não há alerta `PinnedDependenciesID` neste repositório (só
-  `LicenseID` + maturidade: `FuzzingID`, `CIIBestPracticesID`,
-  `CodeReviewID`).
+- Histórico: até 09/12/2026 o repositório não tinha `LICENSE` de
+  propósito, e o alerta `LicenseID` #2 ficava aberto por essa decisão
+  (registrado aqui e na auditoria dupla de 09/12). A passada 1 da
+  auditoria o listou como gap sem ler esta seção; a "correção" MIT
+  exigiria decisão do Manoel e acordo da cliente, e não foi feita.
+  Também confirmado ao vivo em 09/12 que não há alerta
+  `PinnedDependenciesID` neste repositório (só `LicenseID` +
+  maturidade: `FuzzingID`, `CIIBestPracticesID`, `CodeReviewID`).
 
 ## OSSF Scorecard
 
 - Alertas abertos no code scanning (2026-12-07, verificação via API):
   `CIIBestPracticesID`, `CodeReviewID`, `LicenseID`, `FuzzingID`.
-- `LicenseID` — **por decisão** (ver §Licença acima).
+- `LicenseID` — **resolvido em 09/12/2026**: `LICENSE` proprietária adicionada (commit `41f1459`); o alerta #2 fecha quando o Scorecard republicar sobre o novo HEAD (ver §Licença acima).
 - `CIIBestPracticesID` — **por desenho**: cadastro manual no OpenSSF
   Best Practices (badge). Processo externo, não defeito do código.
 - `CodeReviewID` — **por desenho**: repositório de um único
@@ -139,6 +139,7 @@ protection no `main` · zizmor limpo · uptime monitorado.
   então `npm sbom` não se aplica — o SBOM cobre o conteúdo do
   repositório (HTML/CSS/JS e o `html-validate` transitório do CI não
   entra no SBOM; ver nota sobre o `npx` na tabela acima).
-- **Licença ausente — registrado, não corrigido:** ver §Licença acima.
+- **Licença proprietária — corrigido em 09/12/2026:** `LICENSE` proprietário adicionado (commit `41f1459`, resolução da auditoria dupla, frente 4); ver §Licença acima.
 - **Scorecard — investigado:** os 4 checks abertos são por desenho
   ou por decisão (ver §OSSF Scorecard) — não é detecção desatualizada.
+
