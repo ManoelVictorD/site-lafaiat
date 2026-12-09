@@ -121,8 +121,19 @@ protection no `main` · zizmor limpo · uptime monitorado.
   externa — o DOM necessário é simulado no próprio teste; rodam no CI
   no job `test` e localmente com `node tests/adversario.js`).
 - **A26 (plano de incidente) — corrigido:** `docs/INCIDENT-RESPONSE.md`.
-- **A32 (Node 20 → 22) — corrigido:** `node-version: 22` no CI (o
-  Node 20 atingiu fim de vida em 30/04/2026).
+- **A32 (Node 20 → 24.22.3) — corrigido:** `node-version: 24.22.3` no CI
+  (o Node 20 atingiu fim de vida em 30/04/2026; 24.22.3 é o patch de
+  segurança vigente, baseline v2.3 — atualizado de `22` em 09/12/2026,
+  auditoria dupla passada 2, para o runtime ficar pinado na versão
+  exata, igual aos demais repos do programa).
+- **A39 (console silencioso) — corrigido:** job `console` no CI
+  (09/12/2026, auditoria dupla passada 2 — o job faltou na passada 1).
+  Serve os arquivos localmente (`python3 -m http.server`) e os abre no
+  Chrome do runner via `scripts/console-check.mjs` (adaptado de
+  radar-vivo): home, `/contato/` e `/blog/`, zero mensagens. O check é
+  LOCAL de propósito — o site ao vivo está fora do ar (DNS estacionado,
+  ver §Domínio); o job prova que os arquivos do repositório abrem com
+  console silencioso.
 - **A25 (SBOM) — corrigido:** job `sbom` no CI (Trivy fs, formato
   CycloneDX, artefato com retenção de 90 dias). Não há `package.json`,
   então `npm sbom` não se aplica — o SBOM cobre o conteúdo do

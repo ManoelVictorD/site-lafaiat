@@ -28,7 +28,7 @@ jobs:
       - name: Instalar Node.js 22
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 22
+          node-version: 24.22.3
 
       - name: Verificar sintaxe do JavaScript
         run: |
@@ -147,7 +147,7 @@ jobs:
       - name: Instalar Node.js 22
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 22
+          node-version: 24.22.3
 
       # Teste adversário (A21, baseline v2.3): Node puro, sem
       # dependências — o DOM necessário é simulado no próprio teste.
@@ -226,3 +226,46 @@ jobs:
           inputs: .github/workflows/
           advanced-security: false
           online-audits: false
+
+  console:
+    name: Console silencioso (A39)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Instalar Node.js 24.22.3
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24.22.3
+
+      # A39 — o console tem que estar TOTALMENTE silencioso (zero
+      # mensagens de qualquer nível). O job serve os arquivos estáticos
+      # localmente (`python3 -m http.server`, como o job lighthouse) e
+      # os abre no Chrome pré-instalado do runner, pilotado via CDP com
+      # o WebSocket nativo do Node 24 (scripts/console-check.mjs,
+      # adaptado de radar-vivo/scripts/console-check.mjs) — SEM
+      # dependência nova: o `npm install playwright` travou o
+      # sankey-vivo num check de segurança do sistema (08/12/2026), por
+      # isso a rota é o navegador do runner. Sem Chrome pré-instalado o
+      # script aborta com exit 2 e mensagem clara (nada é instalado).
+      # O check é LOCAL de propósito: o site ao vivo está fora do ar
+      # (lafaiat.com com DNS estacionado — ver THREAT-MODEL §Domínio);
+      # o que este job prova é que os arquivos do repositório abrem
+      # com console silencioso. São verificadas a home (`/`, main.js +
+      # analytics.js + lucide), `/contato/` (forms.js) e `/blog/`.
+      - name: Console silencioso (A39)
+        run: |
+          nohup python3 -m http.server 8080 > /tmp/http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            curl -fsS -o /dev/null http://127.0.0.1:8080/ && break
+            sleep 1
+          done
+          curl -fsS -o /dev/null http://127.0.0.1:8080/
+          node scripts/console-check.mjs --url http://127.0.0.1:8080/
+          node scripts/console-check.mjs --url http://127.0.0.1:8080/contato/
+          node scripts/console-check.mjs --url http://127.0.0.1:8080/blog/
