@@ -33,7 +33,7 @@ empresa e às candidatas.
 | **Push direto no main sem CI** | Código sem revisão e sem checks entra no main | Branch protection no `main`: status checks obrigatórios do CI, sem force-push, sem deleção. `enforce_admins: false` — o dono (admin) mantém bypass para os pushes via API, que são o fluxo de publicação deste projeto; a proteção vale contra deleção/force-push e contra colaboradores não-admin |
 | **Segredo vazado no repo** | Não há segredo no repo (site estático, sem chave, sem conta) | Gitleaks com histórico completo no CI (bloqueante) |
 | **Links quebrados ou destino trocado** | A visitante clica e cai em outro lugar (ou em 404) | Lychee no CI verifica todos os links a cada push (exclusões documentadas em `.lycheeignore`) |
-| **Site fora do ar** (domínio, Pages, DNS) | A vitrine some | Monitor de uptime a cada 6 h (abre issue quando o site não responde 200). O domínio `lafaiat.com` está fora do ar desde 06/12 por DNS/TLS no registrador — causa conhecida, ação do responsável, fora do repositório |
+| **Site fora do ar** (domínio, Pages, DNS) | A vitrine some | Monitor de uptime a cada 6 h (abre issue quando o site não responde 200). O domínio `lafaiat.com` está fora do ar desde 06/12 por DNS/TLS no registrador — causa conhecida, ação do responsável, fora do repositório. Reconfirmado ao vivo em 09/12: `http://lafaiat.com/` continua servindo a página "Parked Domain name on Hostinger DNS system" e `https://lafaiat.com/` não responde (HTTP 000 no monitor) — o monitor falha corretamente, porque o site está fora do ar no domínio canônico |
 
 ## Licença — ausente por decisão (não é gap)
 
@@ -45,6 +45,15 @@ proteção padrão (todos os direitos reservados). Por isso o Scorecard
 uma licença MIT seria entregar o código do site da cliente como
 aberto, o que não foi combinado. Se a cliente pedir uma licença um
 dia, ela é adicionada — até lá, a ausência é intencional e registrada.
+
+- Reconfirmado na auditoria dupla de 09/12/2026: o alerta Scorecard
+  `LicenseID` #2 continua aberto por esta decisão — **não é gap**. A
+  passada 1 o listou como gap sem ler esta seção; a "correção"
+  (adicionar `LICENSE` MIT) exigiria decisão do Manoel e acordo da
+  cliente, e não foi feita. Também confirmado ao vivo em 09/12 que
+  não há alerta `PinnedDependenciesID` neste repositório (só
+  `LicenseID` + maturidade: `FuzzingID`, `CIIBestPracticesID`,
+  `CodeReviewID`).
 
 ## OSSF Scorecard
 

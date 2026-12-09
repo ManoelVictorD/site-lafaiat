@@ -20,8 +20,17 @@ jobs:
     steps:
       - name: Verificar HTTP 200
         id: check
+        # Sem `|| true` (A2, correção 09/12): a falha do curl é
+        # capturada pelo `if !` e mapeada para 000; o `test` abaixo
+        # continua falhando alto quando o site não responde 200 — o
+        # monitor segue detectando a queda. O domínio está estacionado
+        # desde 06/12 (página de parking da Hostinger, sem DNS para o
+        # Pages — ver THREAT-MODEL §Fora de escopo); a correção do DNS
+        # é do responsável pelo domínio, não deste repositório.
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://lafaiat.com/ || true)
+          if ! code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://lafaiat.com/); then
+            code="000"
+          fi
           echo "http_code=$code" >> "$GITHUB_OUTPUT"
           test "$code" = "200"
 
