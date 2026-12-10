@@ -126,6 +126,9 @@ protection no `main` · zizmor limpo · uptime monitorado.
   segurança vigente, baseline v2.3 — atualizado de `22` em 09/12/2026,
   auditoria dupla passada 2, para o runtime ficar pinado na versão
   exata, igual aos demais repos do programa).
+- **A32 (Node 24.22.3 → 24.24.0) — atualizado 10/12/2026 (auditoria dupla, baseline v2.7):**
+  `node-version: 24.24.0` no CI (release de segurança de 09/dez/2026, 17 CVEs — os mínimos
+  vigentes passaram a ser Node ≥ 22.24.0 / 24.24.0 / 26.15.0).
 - **A39 (console silencioso) — corrigido:** job `console` no CI
   (09/12/2026, auditoria dupla passada 2 — o job faltou na passada 1).
   Serve os arquivos localmente (`python3 -m http.server`) e os abre no

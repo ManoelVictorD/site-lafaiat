@@ -28,7 +28,7 @@ jobs:
       - name: Instalar Node.js 22
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
 
       - name: Verificar sintaxe do JavaScript
         run: |
@@ -147,7 +147,7 @@ jobs:
       - name: Instalar Node.js 22
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
 
       # Teste adversário (A21, baseline v2.3): Node puro, sem
       # dependências — o DOM necessário é simulado no próprio teste.
@@ -236,10 +236,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Instalar Node.js 24.22.3
+      - name: Instalar Node.js 24.24.0
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 24.22.3
+          node-version: 24.24.0
 
       # A39 — o console tem que estar TOTALMENTE silencioso (zero
       # mensagens de qualquer nível). O job serve os arquivos estáticos
