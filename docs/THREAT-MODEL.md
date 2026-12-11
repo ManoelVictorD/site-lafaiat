@@ -146,3 +146,8 @@ protection no `main` · zizmor limpo · uptime monitorado.
 - **Scorecard — investigado:** os 4 checks abertos são por desenho
   ou por decisão (ver §OSSF Scorecard) — não é detecção desatualizada.
 
+
+## Canary token — tripwire de detecção (A49, plantada 11/12/2026)
+
+- **URL:** https://canarytokens.com/images/static/stuff/65ylrhdwrhppq5hc94w2gwuy9/index.html (tipo URL, nunca credencial)
+- **Alerta:** victorduarterabelo@gmail.com — se a URL for acessada, um alerta vai para o e-mail de monitoramento.
