@@ -22,6 +22,7 @@ workflows:
         - 'aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25'
         - 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
         - 'zizmorcore/zizmor-action@bd12b495c90993a4301c73398142281a61499af3'
+        - 'actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec'
     '.github/workflows/pre-commit.yml':
         - 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262'
         - 'pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd'
@@ -150,3 +151,8 @@ dependencies:
         repo_id: 985558803
         uses:
             - 'github/codeql-action@33d7b85da1a04171e211befe2c739303b9a4c066'
+    'actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec':
+        ref: 'v5.0.1'
+        commit: 'sha1-bbc44d14a204704ccc493733616cd1e93a0321ec'
+        owner_id: 44036562
+        repo_id: 476372928
