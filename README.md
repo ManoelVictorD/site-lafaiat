@@ -127,6 +127,8 @@ O `AUDIT-FIX-REPORT.md` **não** entra nesse total de 95 — ele só é commitad
 se houver decisão expressa para isso (ver o relatório, seção "Correções
 pós-revisão").
 
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/images/static/stuff/65ylrhdwrhppq5hc94w2gwuy9/index.html — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
+
 ## Licença
 
 Site comercial da L'Afaiat — **todos os direitos reservados**. Não há licença de
