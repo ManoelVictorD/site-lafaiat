@@ -27,6 +27,11 @@ permissions:
 jobs:
   zap:
     name: ZAP baseline — https://lafaiat.com/
+    # A12 (auditoria 14/12): dominio estacionado por decisao do Manoel —
+    # o DAST contra o dominio so roda com a variavel DOMINIO_ATIVO='true'
+    # (criar em Settings > Variables quando o DNS apontar para o Pages).
+    # Ate la, o DAST de fato e o console/Lighthouse locais do ci.yml.
+    if: vars.DOMINIO_ATIVO == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

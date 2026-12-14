@@ -1,0 +1,39 @@
+# A47 — Socket Firewall Free: bloqueia pacote malicioso antes de instalar.
+# O site nao tem build; a unica dependencia JS e o lucide vendored
+# (assets/js/lucide.min.js, v0.469.0 pelo cabecalho do arquivo).
+# O package.json minimo declara lucide pinado exato (0.469.0) e este job
+# resolve o manifest atraves do firewall (sfw), falhando se o pacote
+# for malicioso/suspeito. NAO ha package-lock.json: gerar o lockfile
+# exige acesso ao registry (verificado offline em 14/12/2026: npm
+# --offline retorna ENOTCACHED), por isso o job roda sobre o manifest
+# e confere o hash do arquivo vendored — nenhum lockfile foi fabricado.
+# Ao atualizar o lucide: trocar o vendored, o pin e o hash abaixo juntos.
+name: socket
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 7 * * 1'
+permissions:
+  contents: read
+jobs:
+  socket:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - name: Conferir hash do lucide vendored (v0.469.0)
+        run: echo "5de4fffddc1b41ad1226d5e986fcc552adb8ad9efd1566e71dfdcdb664f9a6c2  assets/js/lucide.min.js" | sha256sum -c -
+      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+        with:
+          mode: firewall-free
+      - name: Resolver o manifest atraves do Socket Firewall
+        run: sfw npm install --ignore-scripts --no-audit --no-fund

@@ -1,0 +1,12 @@
+{
+  "descricao": "Corpus de seeds do fuzz de formulários (A46, auditoria 14/12/2026). Strings hostis reais/anonimizadas que o gerador semeado combina e muta.",
+  "seeds": [
+    "nome@exemplo.com", "a.b+tag@sub.dominio.com.br", "sem-arroba", "a@b",
+    "a b@c.com", "@x.com", "a@@b.com", "a@b..com", "<script>alert(1)</script>",
+    "' OR 1=1 --", "../../etc/passwd", "31999999999", "(31) 99999-9999",
+    "+55 31 99999-9999", "1234567", "abc", "", "   ", "curriculo.pdf",
+    "curriculo.pdf.exe", "curriculo.PDF", ".pdf", "curriculo.pdf ",
+    "application/pdf", "text/html", "application/x-msdownload", "\u0000",
+    "a@b.com\u0000.evil.com", "𝕏@exemplo.com", "nome@exemplo.technology"
+  ]
+}

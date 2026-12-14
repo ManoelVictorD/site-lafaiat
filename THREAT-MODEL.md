@@ -14,7 +14,7 @@ Fechamento da auditoria integral: cobertura declarada **por catálogo e por
 superfície**, nunca absoluta. Catálogos: OWASP Top10 2025/ASVS 5/API 2023/
 LLM+Agentic 2026/MCP, MITRE ATT&CK/ATLAS, CWE Top25 2025, NIST CSF2/SSDF/
 AI RMF, CIS v8.1, CISA KEV, STRIDE/LINDDUN, SLSA v1.2, LGPD/ANPD.
-Superfície deste repo: web.
+Superfície deste repo: web, formulários/dados pessoais (contato e candidatura com currículo via FormSubmit). Domínio estacionado é decisão do Manoel; uptime/ZAP suspensos por variável `DOMINIO_ATIVO` até o DNS apontar (A12, auditoria 14/12).
 Nível ASVS (A58): L1 aplicável (estático/sem login). Achado mapeia ASVS+OWASP+CWE.
 Evidência automatizada presente: Gitleaks+TruffleHog `--results=verified,unknown` (action injeta `--fail`; repetir a flag quebra o CLI — provado em log 13/12); SBOM CycloneDX em CI; ZAP baseline agendado; uptime horário Pages (A28); console silencioso A39 em CI.
 KEV∩inventário (A60): catálogo CISA KEV 2026.12.11 (11/12/2026) × alertas
@@ -40,9 +40,9 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 8 | Phishing/deepfake IA (humano) | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 9 | Segredo vazado | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 10 | Crypto fraca/JWT | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
-| 11 | Desserialização/upload/path traversal | N/A | superfície inexistente neste repo (backend/desktop/mcp) — nunca por improbabilidade |
+| 11 | Desserialização/upload/path traversal | aplicável | upload de currículo: só PDF, máx. 2 MB, extensão+MIME conferidos no cliente (`assets/js/forms.js`), honeypot/reCAPTCHA do FormSubmit; teste: `tests/adversario.js` + fuzz `tests/fuzz-forms.js` (A46) |
 | 12 | XXE/zip-slip | N/A | superfície inexistente neste repo (backend/desktop) — nunca por improbabilidade |
-| 13 | Rate limit/custo/DoS | N/A | superfície inexistente neste repo (backend/ia/mcp) — nunca por improbabilidade |
+| 13 | Rate limit/custo/DoS | aplicável | sem backend próprio: abuso de formulário contido por honeypot/reCAPTCHA e limites do FormSubmit; validação cliente não é barreira de segurança; detecção: caixa de entrada/FormSubmit; teste: adversário de formulários |
 | 14 | Prompt injection | N/A | superfície inexistente neste repo (ia/mcp) — nunca por improbabilidade |
 | 15 | Excessive agency/tool misuse MCP | N/A | superfície inexistente neste repo (ia/mcp) — nunca por improbabilidade |
 | 16 | Tool poisoning/memória/RAG | N/A | superfície inexistente neste repo (ia/mcp) — nunca por improbabilidade |
@@ -58,7 +58,7 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 26 | Desktop auto-update/segredo binário | N/A | superfície inexistente neste repo (desktop) — nunca por improbabilidade |
 | 27 | Insider/offboarding | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 28 | Físico: tela/dispositivo | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 29 | Privacidade/LGPD/RIPD | N/A | superfície inexistente neste repo (auth/backend/dados) — nunca por improbabilidade |
+| 29 | Privacidade/LGPD/RIPD | aplicável | coleta dado pessoal (nome/e-mail/telefone/mensagem e currículo) com finalidade declarada nas páginas de contato/candidatura e envio a terceiro (FormSubmit); minimização: só campos do formulário, sem analytics invasivo (desativado por padrão); retenção no FormSubmit a validar com o responsável (needs_validation da auditoria) |
 | 30 | Webhook replay/pagamento | N/A | superfície inexistente neste repo (pagamento) — nunca por improbabilidade |
 | 31 | Race/TOCTOU | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
 | 32 | DNS takeover/email spoof | aplicável | controles da baseline + evidência em CI (ver acima) |

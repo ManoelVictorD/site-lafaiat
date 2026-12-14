@@ -36,6 +36,7 @@ jobs:
           node --check assets/js/main.js
           node --check assets/js/forms.js
           node --check assets/js/analytics.js
+          node --check assets/js/frame-buster.js
 
       - name: Validar HTML
         # Regras em .htmlvalidate.json. A única regra desligada é
@@ -206,6 +207,12 @@ jobs:
       # dependências — o DOM necessário é simulado no próprio teste.
       - name: Rodar teste adversário
         run: node tests/adversario.js
+
+      # A46 (auditoria 14/12): fuzz semeado dos validadores de
+      # formulario (Node puro, corpus em tests/fuzz-corpus.json).
+      # Falha em crash ou aceite indevido (e-mail/telefone/curriculo).
+      - name: Fuzz dos formulários (A46)
+        run: node tests/fuzz-forms.js
 
   sbom:
     name: SBOM (CycloneDX, artefato)
