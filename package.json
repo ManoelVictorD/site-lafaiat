@@ -22,7 +22,7 @@
     "lucide": "0.469.0"
   },
   "devDependencies": {
-    "@eslint/js": "9.39.2",
+    "@eslint/js": "10.0.1",
     "@types/node": "24.10.1",
     "@vitest/coverage-v8": "5.1.2",
     "axe-core": "4.14.1",
