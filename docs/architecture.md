@@ -1,20 +1,23 @@
 # Arquitetura — L'Afaiat
 
 Site institucional da **L'Afaiat**, confecção private label de moda
-feminina (Jundiaí — SP), em https://lafaiat.com.
+feminina (Jundiaí — SP), em https://manoelvictord.github.io/site-lafaiat/
+(domínio próprio estacionado no registrador — ver `docs/DOMINIO.md`).
 
 > Tudo abaixo descreve o que existe nos arquivos. Nada aqui é plano
 > futuro: o que ainda não existe está em "Deliberadamente ausente".
 
 ## Visão geral
 
-- **Site 100% estático**: HTML5 + CSS3 + JavaScript, sem build, sem
-  dependências de servidor, sem `package.json`.
+- **Site 100% estático**: HTML5 + CSS3 + JavaScript, sem build e sem
+  dependências de servidor. `package.json` declara só o Lucide vendored
+  e as devDependencies do piso de qualidade (não vão ao site).
 - **95 arquivos** no repositório (contagem de arquivos após a P1,
   sem o `AUDIT-FIX-REPORT.md`, que não é commitado).
-- **Hospedagem**: GitHub Pages. Push na branch `main` publica
-  automaticamente. O domínio é configurado pelo arquivo `CNAME`
-  (`lafaiat.com`). Não há etapa de build.
+- **Hospedagem**: GitHub Pages com HTTPS forçado. Push na branch
+  `main` publica automaticamente. Sem domínio customizado desde
+  18/12/2026 (DNS estacionado; retorno em `docs/DOMINIO.md`).
+  Caminhos relativos: o site serve na raiz e em `/site-lafaiat/`.
 - **`.nojekyll` (vazio, na raiz — P3-08)**: desliga o processamento
   Jekyll do Pages. Sem ele, o Pages ignora diretórios com ponto
   (como `.well-known/`) e o `security.txt` nunca iria ao ar. O
@@ -23,9 +26,8 @@ feminina (Jundiaí — SP), em https://lafaiat.com.
 - **CSP (P3-08)**: Content-Security-Policy via `<meta>` nas 13
   páginas HTML (única forma no GitHub Pages, que não permite
   headers customizados). Páginas principais:
-  `default-src 'self'; script-src 'self'; style-src 'self'
-  https://cdnjs.cloudflare.com; font-src 'self'
-  https://cdnjs.cloudflare.com; img-src 'self'; connect-src 'self';
+  `default-src 'self'; script-src 'self'; style-src 'self';
+  font-src 'self'; img-src 'self'; connect-src 'self';
   form-action https://formsubmit.co; object-src 'none'; base-uri
   'self'; upgrade-insecure-requests`. Páginas de redirecionamento:
   mesma base, sem cdnjs/FormSubmit, e `script-src` com o hash
@@ -83,7 +85,7 @@ Os dois formulários (`#contato` em `/contato/`, `#candidatura` em
 
 - Campos ocultos: `_subject` (assunto do e-mail), `_template` (`table`),
   `_autoresponse` (resposta automática ao remetente) e `_next`
-  (`https://lafaiat.com/obrigado/` — para onde o visitante vai após
+  (`https://manoelvictord.github.io/site-lafaiat/obrigado/` — para onde o visitante vai após
   enviar).
 - Anti-spam: campo honeypot `_honey` (invisível; se preenchido, o
   FormSubmit descarta o envio) + o captcha do próprio FormSubmit.
@@ -241,3 +243,19 @@ no ar normalmente.
   CI usa `npx`/Actions diretamente.
 - **Sem backend**: ver "Formulários" — o envio depende do FormSubmit.
 - **Sem analytics nem monitoramento de uptime**: P2 (transversal).
+
+## Fechamento de 18/12/2026 (21 falhas da auditoria mecânica)
+
+- **Domínio vivo**: CNAME removido com prova (DNS no parking,
+  certificado inexistente) e site servindo no Pages com HTTPS
+  forçado — `docs/DOMINIO.md`.
+- **Identidade própria**: tokens só da L'Afaiat (preto/marfim/fio
+  caramelo), Font Awesome CDN removido (Lucide auto-hospedado),
+  CSP sem origem externa — `docs/DESIGN.md`.
+- **Estados de UI**: busca de marcas com estado vazio, formulário
+  com erro por campo e carregando (`aria-busy`, botão travado).
+- **Piso executável**: lint, typecheck checkJs, cobertura com
+  threshold, mutação break 100%, axe + regressão visual nos 3
+  viewports, budget de bytes — jobs `piso` (ci.yml) e `mutacao.yml`.
+- **Auditorias**: `docs/AUDITORIA-ESPECIALIZADA.md` (AUD-01–09) e
+  `docs/ESPECIALISTAS.md` (ESP-01–21).

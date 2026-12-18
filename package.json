@@ -2,11 +2,37 @@
   "name": "site-lafaiat",
   "version": "1.0.0",
   "private": true,
-  "description": "Site estatico L'Afaiat. Manifest minimo (A47): declara a unica dependencia JS vendored (lucide) pinada exata; o site nao tem build.",
+  "description": "Site estatico L'Afaiat (sem build). devDependencies sao so do piso de qualidade (testes/cobertura/mutacao/axe/visual/lint/typecheck) e nao vao para o site publicado; a unica dependencia JS vendored e o lucide pinado exato.",
   "engines": {
-    "node": "24.24.0"
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "lint": "eslint assets/js/main.js assets/js/forms.js assets/js/analytics.js assets/js/frame-buster.js scripts tests/unit vitest.config.mjs eslint.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test": "vitest run && node tests/adversario.js && node tests/fuzz-forms.js",
+    "test:coverage": "vitest run --coverage",
+    "mutation": "node scripts/mutation-check.mjs",
+    "visual-check": "node scripts/visual-check.mjs",
+    "axe-check": "node scripts/visual-check.mjs --so-axe",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "console-check": "node scripts/console-check.mjs"
   },
   "dependencies": {
     "lucide": "0.469.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.2",
+    "@types/node": "24.10.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "axe-core": "4.14.1",
+    "eslint": "9.39.1",
+    "globals": "16.5.0",
+    "jsdom": "27.4.0",
+    "pixelmatch": "8.0.0",
+    "playwright-core": "1.65.2",
+    "pngjs": "7.0.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
   }
 }

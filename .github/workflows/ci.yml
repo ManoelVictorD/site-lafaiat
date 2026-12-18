@@ -333,3 +333,43 @@ jobs:
           node scripts/console-check.mjs --url http://127.0.0.1:8080/
           node scripts/console-check.mjs --url http://127.0.0.1:8080/contato/
           node scripts/console-check.mjs --url http://127.0.0.1:8080/blog/
+
+  piso:
+    name: Piso de qualidade (lint, typecheck, cobertura, axe, visual)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Instalar Node.js 24.24.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24.24.0
+          cache: npm
+
+      - name: Instalar dependências do piso (devDependencies)
+        run: npm ci --ignore-scripts
+
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Typecheck (tsc --noEmit, checkJs)
+        run: npm run typecheck
+
+      - name: Testes com cobertura (threshold ratchet)
+        run: npm run test:coverage
+
+      - name: Orçamento de performance (bytes medidos)
+        run: npm run perf-budget
+
+      # Gate visual: regressão com baselines versionadas nos 3
+      # viewports (desktop/tablet/mobile) + axe sem critical/serious
+      # + overflow zero + console silencioso + estados vazio/erro/
+      # carregando exercidos. Chrome pré-instalado do runner.
+      - name: Gate visual (regressão + axe + console zero + estados)
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: npm run visual-check

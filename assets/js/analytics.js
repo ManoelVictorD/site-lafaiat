@@ -29,6 +29,10 @@
     /* A config só vale se estiver completa E segura: ativada, provedor
        conhecido, script em HTTPS (nunca http, nunca javascript:) e siteId
        sem espaços/aspas. Qualquer outra coisa = não carregar. */
+    /**
+     * @param {{enabled?: boolean, provider?: string, scriptUrl?: string, siteId?: string} | null | undefined} cfg
+     * @returns {boolean}
+     */
     function isValidConfig(cfg) {
         if (!cfg || cfg.enabled !== true) {
             return false;
@@ -41,7 +45,7 @@
         }
         try {
             new URL(cfg.scriptUrl);
-        } catch (e) {
+        } catch {
             return false;
         }
         if (typeof cfg.siteId !== 'string' || cfg.siteId.trim() === '') {
@@ -56,11 +60,15 @@
     /* Atributos do <script> a injetar (null = não injetar nada).
        Plausible identifica o site por data-domain; Umami, por
        data-website-id. */
+    /**
+     * @param {{enabled?: boolean, provider?: string, scriptUrl?: string, siteId?: string}} cfg
+     * @returns {{src: string, 'data-domain'?: string, 'data-website-id'?: string} | null}
+     */
     function scriptAttributes(cfg) {
         if (!isValidConfig(cfg)) {
             return null;
         }
-        var attrs = { src: cfg.scriptUrl };
+        var attrs = /** @type {{src: string, 'data-domain'?: string, 'data-website-id'?: string}} */ ({ src: cfg.scriptUrl });
         if (cfg.provider === 'plausible') {
             attrs['data-domain'] = cfg.siteId;
         } else {
@@ -72,6 +80,11 @@
     /* Injeta o script no <head>. Scripts criados via DOM já são assíncronos
        por natureza — não há defer a configurar aqui; Plausible e Umami
        suportam carregamento assíncrono. Devolve true se injetou. */
+    /**
+     * @param {Document} doc
+     * @param {{enabled?: boolean, provider?: string, scriptUrl?: string, siteId?: string}} cfg
+     * @returns {boolean}
+     */
     function init(doc, cfg) {
         var attrs = scriptAttributes(cfg);
         if (!attrs || !doc || typeof doc.createElement !== 'function') {
@@ -100,8 +113,9 @@
 
     /* Exporta as funções puras para testes em Node (npm test / jsdom).
        No navegador, `module` não existe e nada disso roda. */
-    if (typeof module !== 'undefined' && module.exports) {
-        module.exports = {
+    var mod = /** @type {any} */ (typeof module !== 'undefined' ? module : null);
+    if (mod && mod.exports) {
+        mod.exports = {
             CONFIG: CONFIG,
             isValidConfig: isValidConfig,
             scriptAttributes: scriptAttributes,

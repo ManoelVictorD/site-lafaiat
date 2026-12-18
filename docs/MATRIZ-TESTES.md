@@ -27,12 +27,12 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Secret scan | evidência | Gitleaks + TruffleHog bloqueantes (A1/A42/A51) |
 | Fuzz | evidência | fuzz de parsers/entradas no CI (A46) |
 | Pentest | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Mutação | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Property-based | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Snapshot | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Mutação | evidência | mutação dirigida break 100% (scripts/mutation-check.mjs, workflow semanal mutacao.yml) |
+| Property-based | evidência | fuzz semeado de 20 mil iterações com invariantes (tests/fuzz-forms.js) |
+| Snapshot | evidência | baselines visuais versionadas comparadas por pixelmatch (tests/visual/baselines/) |
 | Compatibilidade | evidência | matriz de versões no CI |
-| Dispositivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Responsivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Dispositivo | evidência | viewports reais desktop/tablet/mobile no Chromium do gate visual |
+| Responsivo | evidência | gate visual desktop 1440/tablet 768/mobile 390 com overflow zero (scripts/visual-check.mjs) |
 | Offline/PWA | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
 | Migração/dados | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
 | Backup/restore | evidência | backup/restore documentado e testado |
@@ -47,4 +47,4 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-GAPs abertos nesta data: Carga, Estresse, Soak, Spike, Pentest, Mutação, Property-based, Snapshot, Dispositivo, Responsivo, Offline/PWA, Migração/dados, i18n.
+GAPs abertos nesta data (18/12/2026): Carga, Estresse, Soak, Spike, Pentest, Offline/PWA, Migração/dados, i18n — nomeados com dono e prazo na tabela, nunca conformidade declarada. Mutação, Snapshot, Responsivo, Dispositivo e Property-based fecharam com evidência executável em 18/12/2026 (cobertura com threshold ratchet, mutação break 100%, axe 0 violações, regressão visual 3 viewports).

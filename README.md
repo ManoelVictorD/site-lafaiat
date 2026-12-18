@@ -1,7 +1,9 @@
 # L'Afaiat — Site institucional
 
 Site estático da **L'Afaiat**, confecção private label de moda feminina (Jundiaí — SP).
-Publicado em **https://lafaiat.com** via GitHub Pages (ver `CNAME`).
+Publicado em **https://manoelvictord.github.io/site-lafaiat/** via GitHub Pages.
+O domínio próprio `lafaiat.com` está estacionado no registrador (DNS fora
+do Pages); decisão, prova e procedimento de retorno em `docs/DOMINIO.md`.
 
 ## Páginas
 
@@ -18,10 +20,9 @@ Publicado em **https://lafaiat.com** via GitHub Pages (ver `CNAME`).
 ## Tecnologias
 
 - **HTML5 + CSS3 + JavaScript** (sem build, sem dependências de servidor)
-- **Poppins auto-hospedada** (`assets/fonts/`, woff2) e **tokens de design**
-  (`assets/css/tokens.css`); **Lucide** (ícones de interface, auto-hospedado)
-  + **Font Awesome 6.1.0** (CDN com verificação de integridade SRI — só
-  ícones de marca: Facebook, Instagram, WhatsApp)
+- **Poppins auto-hospedada** (`assets/fonts/`, woff2) e **tokens de design
+  próprios** (`assets/css/tokens.css`, ver `docs/DESIGN.md`); **Lucide**
+  auto-hospedado para todos os ícones (sem CDN externo)
 - **Imagens WebP** com `srcset` e fallback JPEG/PNG original
   (`assets/img/*.webp`); `sitemap.xml`, `robots.txt` e JSON-LD (Organization)
 - **FormSubmit** (https://formsubmit.co) para os formulários — gratuito, sem conta
@@ -50,7 +51,9 @@ Publicado em **https://lafaiat.com** via GitHub Pages (ver `CNAME`).
 │   └── img/                   # Imagens (uma cópia de cada; marcas em img/marcas/)
 │                              # + versão .webp de cada uma (srcset nos 3 maiores)
 ├── favicon.ico
-└── CNAME                      # lafaiat.com
+├── docs/                      # DESIGN, DOMINIO, auditoria, especialistas
+├── scripts/                   # gate visual, mutação, budget, console
+└── tests/                     # unidade, adversário, fuzz, baselines visuais
 ```
 
 Os arquivos `Blog/`, `Contato/`, `Portifólio/`, `Sobre Nós/`, `Trabalhe Conosco/` e
@@ -93,8 +96,8 @@ por 30 dias (anexos não ficam no arquivo — só no e-mail).
 
 ## Pré-visualização local
 
-O site usa caminhos a partir da raiz (`/assets/...`), então **não abra os
-arquivos direto pelo `file://`**. Sirva a pasta raiz com um servidor local:
+O site usa caminhos relativos, então funciona na raiz e no subcaminho
+`/site-lafaiat/` do Pages. Para testar localmente, sirva a pasta raiz:
 
 ```bash
 python3 -m http.server 8000
@@ -104,7 +107,16 @@ python3 -m http.server 8000
 ## Publicação
 
 Push na branch `main` publica automaticamente no GitHub Pages. Não há etapa de
-build. O domínio é configurado pelo arquivo `CNAME` (`lafaiat.com`).
+build. Endereço vivo e retorno ao domínio próprio: `docs/DOMINIO.md`.
+
+## Qualidade (piso executável)
+
+`npm ci --ignore-scripts` instala só as devDependencies do piso (o site
+publicado não tem build nem dependência de runtime além do Lucide
+vendored). Gates: `npm run lint`, `npm run typecheck` (tsc checkJs),
+`npm run test:coverage` (threshold ratchet), `npm run mutation`
+(break 100%), `npm run visual-check` (3 viewports + axe + console +
+estados), `npm run perf-budget`.
 
 ### ⚠️ Procedimento de commit — LEIA ANTES DE COMMITAR
 

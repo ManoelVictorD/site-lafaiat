@@ -12,3 +12,5 @@ Thumbs.db
 
 # Dependências futuras (não há node_modules hoje — prevenção)
 node_modules/
+
+coverage/

@@ -2,7 +2,7 @@
 
 Site institucional estático da **L'Afaiat**, confecção private label
 de moda feminina (Jundiaí — SP), publicado no GitHub Pages em
-`lafaiat.com`. HTML5 + CSS3 + JavaScript, sem build, sem dependências
+`manoelvictord.github.io/site-lafaiat` (domínio próprio estacionado — docs/DOMINIO.md). HTML5 + CSS3 + JavaScript, sem build, sem dependências de servidor
 de servidor, sem `package.json`. Os formulários (contato e
 candidatura) são POSTs nativos ao FormSubmit — o site não processa,
 não armazena e não vê nenhum dado enviado.

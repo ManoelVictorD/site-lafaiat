@@ -1,5 +1,21 @@
 # CHANGELOG — site-lafaiat
 
+## 2026-12-18 — Fechamento das 21 falhas da auditoria mecânica
+
+- Site de volta ao ar em manoelvictord.github.io/site-lafaiat (HTTPS
+  forçado): domínio próprio estacionado no registrador, CNAME
+  removido com prova, caminhos relativos (docs/DOMINIO.md).
+- Identidade própria nos tokens (preto/marfim/fio caramelo); paleta
+  da consultoria removida; Font Awesome CDN removido (Lucide local).
+- Busca de marcas no portfólio com estado vazio; formulário com
+  estado carregando (aria-busy, botão travado) e erro em pt-BR
+  (novalidate + validação própria).
+- Piso executável: ESLint, typecheck checkJs, cobertura com
+  threshold, mutação break 100%, axe + regressão visual nos 3
+  viewports, budget de bytes; uptime/ZAP no endereço vivo.
+- docs/DESIGN.md, docs/DOMINIO.md, docs/AUDITORIA-ESPECIALIZADA.md
+  (AUD-01–09) e docs/ESPECIALISTAS.md (ESP-01–21).
+
 ## 2026-12-06 — P3 (configurações finais)
 
 - CSP via meta tag no `index.html`.

@@ -16,12 +16,10 @@ permissions:
 jobs:
   uptime:
     name: Verificar site no ar
-    # A12 (auditoria 14/12): dominio estacionado por decisao do Manoel —
-    # o monitor so roda quando a variavel do repositorio DOMINIO_ATIVO
-    # for 'true' (criar em Settings > Variables no mesmo commit em que
-    # o DNS sair do parking). Ate la, suspenso por decisao registrada,
-    # nao vermelho permanente nem issue a cada 6h.
-    if: vars.DOMINIO_ATIVO == 'true'
+    # 18/12/2026: o dominio proprio segue estacionado no registrador
+    # (DNS fora do Pages, certificado inexistente — ver docs/DOMINIO.md);
+    # o site vive em manoelvictord.github.io/site-lafaiat e e esse
+    # endereco que o monitor vigia. Quando o DNS apontar, trocar a URL.
     runs-on: ubuntu-latest
     timeout-minutes: 15 # CG-010: todo job tem timeout
     steps:
@@ -30,12 +28,9 @@ jobs:
         # Sem `|| true` (A2, correção 09/12): a falha do curl é
         # capturada pelo `if !` e mapeada para 000; o `test` abaixo
         # continua falhando alto quando o site não responde 200 — o
-        # monitor segue detectando a queda. O domínio está estacionado
-        # desde 06/12 (página de parking da Hostinger, sem DNS para o
-        # Pages — ver THREAT-MODEL §Fora de escopo); a correção do DNS
-        # é do responsável pelo domínio, não deste repositório.
+        # monitor segue detectando a queda.
         run: |
-          if ! code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://lafaiat.com/); then
+          if ! code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://manoelvictord.github.io/site-lafaiat/); then
             code="000"
           fi
           echo "http_code=$code" >> "$GITHUB_OUTPUT"

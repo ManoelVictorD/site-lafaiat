@@ -1,7 +1,6 @@
-# Dependabot — só GitHub Actions.
-# O repositório não tem package.json nem dependências de nenhum
-# ecossistema de pacotes (site estático, sem build), então não há
-# nada a atualizar em npm/pip — só as versões das Actions do CI.
+# Dependabot — GitHub Actions + npm (devDependencies do piso de
+# qualidade e lucide vendored declarado; o site publicado continua
+# estático, sem build).
 version: 2
 updates:
   - package-ecosystem: "github-actions"
@@ -12,5 +11,12 @@ updates:
     # Cooldown de 7 dias: so propoe a versao 7 dias apos o lancamento
     # (release recem-saida pode ser maliciosa/instavel; atualizacoes
     # de seguranca ignoram o cooldown). Auditoria 13/12/2026.
+    cooldown:
+      default-days: 7
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
     cooldown:
       default-days: 7

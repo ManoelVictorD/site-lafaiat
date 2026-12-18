@@ -14,7 +14,7 @@ Fechamento da auditoria integral: cobertura declarada **por catálogo e por
 superfície**, nunca absoluta. Catálogos: OWASP Top10 2025/ASVS 5/API 2023/
 LLM+Agentic 2026/MCP, MITRE ATT&CK/ATLAS, CWE Top25 2025, NIST CSF2/SSDF/
 AI RMF, CIS v8.1, CISA KEV, STRIDE/LINDDUN, SLSA v1.2, LGPD/ANPD.
-Superfície deste repo: web, formulários/dados pessoais (contato e candidatura com currículo via FormSubmit). Domínio estacionado é decisão do Manoel; uptime/ZAP suspensos por variável `DOMINIO_ATIVO` até o DNS apontar (A12, auditoria 14/12).
+Superfície deste repo: web, formulários/dados pessoais (contato e candidatura com currículo via FormSubmit). Domínio próprio estacionado no registrador (DNS no parking, certificado inexistente provado em 18/12/2026); site vivo em manoelvictord.github.io/site-lafaiat com HTTPS forçado, uptime/ZAP ativos nesse endereço (docs/DOMINIO.md).
 Nível ASVS (A58): L1 aplicável (estático/sem login). Achado mapeia ASVS+OWASP+CWE.
 Evidência automatizada presente: Gitleaks+TruffleHog `--results=verified,unknown` (action injeta `--fail`; repetir a flag quebra o CLI — provado em log 13/12); SBOM CycloneDX em CI; ZAP baseline agendado; uptime horário Pages (A28); console silencioso A39 em CI.
 KEV∩inventário (A60): catálogo CISA KEV 2026.12.11 (11/12/2026) × alertas

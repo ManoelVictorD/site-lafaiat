@@ -12,6 +12,8 @@
 # passa a valer integralmente quando o DNS apontar para o Pages.)
 # ausente (ex.: 10038, 10020, 10021) aparecem como MEDIUM/LOW e NÃO falham
 # o job por isso. HIGH sem correção só com registro no THREAT-MODEL + plano.
+# (18/12/2026: alvo trocado do dominio estacionado para o endereco
+# vivo no Pages — docs/DOMINIO.md.)
 name: ZAP DAST (baseline)
 
 on:
@@ -26,12 +28,10 @@ permissions:
 
 jobs:
   zap:
-    name: ZAP baseline — https://lafaiat.com/
-    # A12 (auditoria 14/12): dominio estacionado por decisao do Manoel —
-    # o DAST contra o dominio so roda com a variavel DOMINIO_ATIVO='true'
-    # (criar em Settings > Variables quando o DNS apontar para o Pages).
-    # Ate la, o DAST de fato e o console/Lighthouse locais do ci.yml.
-    if: vars.DOMINIO_ATIVO == 'true'
+    name: ZAP baseline — manoelvictord.github.io/site-lafaiat
+    # 18/12/2026: DAST contra o endereco vivo no Pages
+    # (manoelvictord.github.io/site-lafaiat); o dominio proprio segue
+    # estacionado no registrador — ver docs/DOMINIO.md.
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -42,7 +42,7 @@ jobs:
       - name: ZAP baseline scan
         uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
         with:
-          target: 'https://lafaiat.com/'
+          target: 'https://manoelvictord.github.io/site-lafaiat/'
           fail_action: false
           allow_issue_writing: false
           artifact_name: zap-baseline-report

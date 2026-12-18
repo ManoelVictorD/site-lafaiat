@@ -57,7 +57,7 @@ class El {
     this.tagName = (tag || 'div').toUpperCase(); this.id = id || '';
     this.value = ''; this.type = ''; this.files = []; this.children = [];
     this.attributes = new Map(); this.listeners = new Map();
-    this.classList = { add: () => {}, remove: () => {} };
+    const cl = new Set(); this.classList = { add: (c) => cl.add(c), remove: (c) => cl.delete(c), contains: (c) => cl.has(c) };
     this.hidden = false; this.textContent = '';
   }
   setAttribute(n, v) { this.attributes.set(n, String(v)); }
@@ -81,6 +81,7 @@ function montar(campo) {
   const documentStub = {
     getElementById: (id) => (id === 'contato' ? form : null),
     createElement: (tag) => new El(tag),
+    createTextNode: (texto) => ({ textContent: texto }),
     addEventListener: (t, fn) => { (ouvintes.get(t) || ouvintes.set(t, []).get(t)).push(fn); },
   };
   const sandbox = { document: documentStub, console };

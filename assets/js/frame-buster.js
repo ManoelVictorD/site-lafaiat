@@ -7,13 +7,14 @@
 (function () {
   'use strict';
   try {
-    if (window.top !== window.self) {
-      window.top.location = window.self.location;
+    var topo = window.top;
+    if (topo && topo !== window.self) {
+      topo.location.href = window.self.location.href;
     }
-  } catch (e) {
+  } catch {
     try {
-      window.self.location = window.self.location.href;
-    } catch (e2) {
+      window.self.location.replace(window.self.location.href);
+    } catch {
       /* Sem saída segura: o conteúdo fica no frame, nada vaza. */
     }
   }

@@ -8,7 +8,7 @@ correções de segurança.
 
 | Versão | Suporte |
 | ------ | ------- |
-| `main` (site no ar em https://lafaiat.com) | ✅ Suportada |
+| `main` (site no ar em https://manoelvictord.github.io/site-lafaiat/) | ✅ Suportada |
 | Commits antigos / branches | ❌ Sem suporte |
 
 ## Como reportar uma vulnerabilidade

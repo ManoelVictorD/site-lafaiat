@@ -1,0 +1,54 @@
+{
+  "medidoEm": "2026-12-18",
+  "nota": "budget = medido +15% (ratchet: so desce com otimizacao medida, nunca sobe sem registro)",
+  "itens": [
+    {
+      "nome": "HTML da home",
+      "arquivos": [
+        "index.html"
+      ],
+      "medidoBytes": 8047,
+      "budgetBytes": 9254
+    },
+    {
+      "nome": "CSS (tokens+fonts+main)",
+      "arquivos": [
+        "assets/css/tokens.css",
+        "assets/css/fonts.css",
+        "assets/css/main.css"
+      ],
+      "medidoBytes": 20601,
+      "budgetBytes": 23691
+    },
+    {
+      "nome": "JS proprio (main+forms+analytics+frame-buster)",
+      "arquivos": [
+        "assets/js/main.js",
+        "assets/js/forms.js",
+        "assets/js/analytics.js",
+        "assets/js/frame-buster.js"
+      ],
+      "medidoBytes": 18453,
+      "budgetBytes": 21220
+    },
+    {
+      "nome": "Fontes Poppins woff2 (4 pesos)",
+      "arquivos": [
+        "assets/fonts/poppins-v24-latin-regular.woff2",
+        "assets/fonts/poppins-v24-latin-500.woff2",
+        "assets/fonts/poppins-v24-latin-600.woff2",
+        "assets/fonts/poppins-v24-latin-800.woff2"
+      ],
+      "medidoBytes": 31456,
+      "budgetBytes": 36174
+    },
+    {
+      "nome": "Hero background.webp",
+      "arquivos": [
+        "assets/img/background.webp"
+      ],
+      "medidoBytes": 76642,
+      "budgetBytes": 88138
+    }
+  ]
+}

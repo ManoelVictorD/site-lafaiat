@@ -30,7 +30,13 @@ class El {
         this.children = [];
         this.attributes = new Map();
         this.listeners = new Map();
-        this.classList = { add: () => {}, remove: () => {} };
+        const classes = new Set();
+        this.classList = {
+            add: (c) => classes.add(c),
+            remove: (c) => classes.delete(c),
+            contains: (c) => classes.has(c),
+            toggle: (c) => { if (classes.has(c)) { classes.delete(c); return false; } classes.add(c); return true; }
+        };
         this.hidden = false;
         this.textContent = '';
         this.focused = false;
@@ -57,6 +63,9 @@ class FormFalso extends El {
         super('form', id);
         this.campos = campos;
         this.status = new El('p', 'status');
+        this.status.hidden = true;
+        this.botao = new El('button', 'enviar');
+        this.botao.disabled = false;
         this.fallback = new El('div', 'fallback');
         this.fallback.hidden = true;
         for (const c of campos) c._field = new El('div', '');
@@ -64,6 +73,7 @@ class FormFalso extends El {
     querySelector(seletor) {
         if (seletor === '.form-status') return this.status;
         if (seletor === '.form-fallback') return this.fallback;
+        if (seletor.includes('button[type="submit"]')) return this.botao;
         return null;
     }
     querySelectorAll() { return this.campos; }
@@ -97,6 +107,7 @@ function montarFormulario(campos, id = 'contato') {
     const documentStub = {
         getElementById: (idBuscado) => elementos.get(idBuscado) || null,
         createElement: (tag) => new El(tag),
+        createTextNode: (texto) => ({ textContent: texto }),
         addEventListener: (tipo, fn) => {
             if (!ouvintesDoc.has(tipo)) ouvintesDoc.set(tipo, []);
             ouvintesDoc.get(tipo).push(fn);
@@ -309,6 +320,18 @@ teste('estático: os formulários apontam para o FormSubmit via HTTPS', () => {
             afirmar(action === 'https://formsubmit.co/contato@lafaiat.com', `${pagina}: action inesperado: ${action}`);
         }
     }
+});
+
+teste('estado carregando: envio válido trava o botão e anuncia Enviando', () => {
+    const form = montarFormulario([
+        campo({ id: 'nome', type: 'text', value: 'Ana', required: true }),
+        campo({ id: 'email', type: 'email', value: 'a@b.com', required: true })
+    ]);
+    afirmar(!submeter(form), 'envio válido bloqueado');
+    afirmar(form.botao.disabled === true, 'botão não foi desabilitado no carregando');
+    afirmar(form.getAttribute('aria-busy') === 'true', 'form sem aria-busy no carregando');
+    afirmar(form.status.classList.contains('carregando'), 'status sem classe carregando');
+    afirmar(form.status.hidden === false, 'status carregando escondido');
 });
 
 /* ---------- Execução ---------- */
