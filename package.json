@@ -20,7 +20,7 @@
     "console-check": "node scripts/console-check.mjs"
   },
   "dependencies": {
-    "lucide": "0.469.0"
+    "lucide": "1.92.0"
   },
   "devDependencies": {
     "@eslint/js": "9.39.2",
