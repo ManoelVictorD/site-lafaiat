@@ -43,6 +43,23 @@
   --focus: #1a73e8;
   --loading-track: #e6ddd2;
 
+  /* --- Cores: neutros e superfícies (tokenizados em 2026-12-22,
+     valores idênticos aos literais que viviam no main.css) --- */
+  --ink-strong: #111111;      /* texto de botão claro */
+  --muted-dark: #cccccc;      /* texto secundário no rodapé escuro */
+  --muted-mid: #9a9a9a;       /* texto terciário */
+  --line-soft: #e6e6e6;       /* borda suave de botão */
+  --line-strong: #b5b5b5;     /* borda de campo de formulário */
+  --error-line: #f5c6cb;      /* borda do alerta de erro */
+  --glass-light: rgba(255, 255, 255, 0.12);  /* vidro sobre foto */
+  --overlay-hero-strong: rgba(0, 0, 0, 0.8); /* véu da foto do desfile */
+  --overlay-hero: rgba(0, 0, 0, 0.6);
+  --overlay-strong: rgba(0, 0, 0, 0.92);     /* fundo de menu aberto */
+  --shadow-soft: rgba(0, 0, 0, 0.08);
+  --shadow-medium: rgba(0, 0, 0, 0.12);
+  --shadow-strong: rgba(0, 0, 0, 0.25);
+  --focus-ring: rgba(26, 115, 232, 0.35);    /* anel de foco de campo */
+
   /* --- Espaçamento (base 4px) --- */
   --space-1: 4px;
   --space-2: 8px;

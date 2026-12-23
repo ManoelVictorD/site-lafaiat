@@ -1,0 +1,187 @@
+/* L'Afaiat: rodapé e responsivo. Extraído de main.css em 2026-12-22 preservando ordem de cascata: base, paginas, rodape-responsivo, editorial. Cores só via tokens (scripts/design-lint.mjs). */
+/* --- Rodapé --- */
+.site-footer {
+  background: var(--dark);
+  color: var(--muted-dark);
+  padding: 2.5rem 1.5rem 1.25rem;
+  font-size: 0.95rem;
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+.footer-brand {
+  max-width: 22rem;
+}
+
+.footer-brand img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface);
+  margin-bottom: 0.75rem;
+}
+
+.footer-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.footer-nav a {
+  color: var(--muted-dark);
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--surface);
+  text-decoration: underline;
+}
+
+.footer-contact address {
+  font-style: normal;
+  line-height: 1.8;
+}
+
+.footer-contact a {
+  color: var(--muted-dark);
+  text-decoration: none;
+}
+
+.footer-contact a:hover {
+  color: var(--surface);
+  text-decoration: underline;
+}
+
+.footer-contact .redes-social {
+  margin-top: 0.75rem;
+}
+
+.footer-contact .redes-social a {
+  color: var(--muted-dark);
+}
+
+.footer-contact .redes-social a:hover {
+  color: var(--surface);
+}
+
+.copyright {
+  max-width: var(--max-width);
+  margin: 2rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--body-text);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted-mid);
+}
+
+/* --- Responsivo --- */
+@media screen and (max-width: 1024px) {
+  #primary-nav ul {
+    gap: 1.25rem;
+  }
+
+  .features {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .site-header {
+    gap: 1rem;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    order: 2;
+  }
+
+  .site-header .btn-contact {
+    order: 3;
+    width: 100%;
+  }
+
+  #primary-nav {
+    display: none;
+    order: 4;
+    flex-basis: 100%;
+    background: var(--overlay-strong);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0;
+  }
+
+  #primary-nav.is-open {
+    display: block;
+  }
+
+  #primary-nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  #primary-nav a {
+    display: block;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+
+  #primary-nav a[aria-current="page"] {
+    border-bottom-color: transparent;
+    background: var(--glass-light);
+    border-radius: 6px;
+  }
+
+  .hero {
+    padding: 3.5rem 1.25rem 4.5rem;
+  }
+
+  .content-box {
+    padding: 1.5rem 1.25rem;
+    margin-bottom: 3rem;
+  }
+
+  .section,
+  .section.reverse {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+

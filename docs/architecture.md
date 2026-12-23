@@ -59,10 +59,15 @@ feminina (Jundiaí — SP), em https://manoelvictord.github.io/site-lafaiat/
 | Trabalhe Conosco | `trabalhe-conosco/index.html` | `/trabalhe-conosco/` |
 | Agradecimento (pós-formulário) | `obrigado/index.html` | `/obrigado/` |
 
-Todas as páginas compartilham o mesmo `assets/` — uma única folha de
-estilos (`assets/css/main.css`, ~800 linhas), dois scripts
+Todas as páginas compartilham o mesmo `assets/`: folhas de estilo
+por responsabilidade, carregadas nesta ordem em toda página
+(`assets/css/fonts.css`, `tokens.css`, `base.css`, `paginas.css`,
+`rodape-responsivo.css`, `editorial.css`), dois scripts
 (`assets/js/main.js`, `assets/js/forms.js`) e as imagens. Não há CSS
-ou JS por página.
+ou JS por página. A antiga folha única `main.css` (957 linhas) foi
+extraída em 2026-12-22 preservando a ordem de cascata, com prova por
+concatenação idêntica; cor e tipografia só via tokens, cobradas pelo
+lint de design (`npm run design-lint`, no CI).
 
 ## URLs e redirecionamentos
 
@@ -157,9 +162,11 @@ for o caso, a imagem em `assets/img/`).
   (Facebook, Instagram, WhatsApp — o Lucide não tem ícones de marca).
   A remoção do Font Awesome é decisão do cliente (pendente).
 - Design tokens: `assets/css/tokens.css` é a fonte única da verdade
-  visual (cores, tipografia, raio, largura máxima); `main.css`
-  consome as variáveis. Padrão do arsenal (tokens compartilhados nas
-  superfícies web).
+  visual (cores, tipografia, raio, largura máxima); as folhas
+  consomem as variáveis e o lint de design
+  (`scripts/design-lint.mjs`, passo no CI) reprova cor ou
+  `font-family` literal fora dos tokens e token inexistente. Padrão
+  do arsenal (tokens compartilhados nas superfícies web).
 - Links externos do site (além do CDN do Font Awesome): Facebook e
   Instagram da empresa, `wa.me/551146075155`,
   `mailto:contato@lafaiat.com` e `tel:+551146075155`. O endereço é

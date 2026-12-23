@@ -8,6 +8,7 @@
   },
   "scripts": {
     "lint": "eslint assets/js/main.js assets/js/forms.js assets/js/analytics.js assets/js/frame-buster.js scripts tests/unit vitest.config.mjs eslint.config.mjs",
+    "design-lint": "node scripts/design-lint.mjs",
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run",
     "test": "vitest run && node tests/adversario.js && node tests/fuzz-forms.js",

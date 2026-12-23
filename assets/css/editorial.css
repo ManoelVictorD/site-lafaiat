@@ -1,0 +1,154 @@
+/* L'Afaiat: refinamentos editoriais. Extraído de main.css em 2026-12-22 preservando ordem de cascata: base, paginas, rodape-responsivo, editorial. Cores só via tokens (scripts/design-lint.mjs). */
+/* ==========================================================================
+   Identidade editorial L'Afaiat (18/12/2026) + estados de UI
+   Fio caramelo, kicker com respiro, busca do portfólio e os três
+   estados (carregando, vazio, erro) desenhados e testados.
+   ========================================================================== */
+
+/* Kicker do hero: rótulo editorial com fio caramelo */
+.hero .hero-kicker {
+  color: var(--accent-light);
+  letter-spacing: var(--tracking-kicker);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.hero .hero-kicker::after {
+  content: "";
+  height: 1px;
+  width: 3.5rem;
+  background: var(--accent-light);
+}
+
+.hero h1,
+.page-intro h1 {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.page-intro h1 {
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 0.9rem;
+}
+
+/* Navegação: página atual marcada com o fio caramelo */
+#primary-nav a[aria-current="page"] {
+  border-bottom-color: var(--accent-light);
+}
+
+/* Cards da home: fio superior caramelo, link no acento */
+.feature-card {
+  border-top: 3px solid var(--accent);
+}
+
+.feature-card a {
+  color: var(--accent);
+}
+
+.feature-card a:hover {
+  color: var(--accent-strong);
+}
+
+/* --- Busca do portfólio (estado vazio com próxima ação) --- */
+.portfolio-busca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.portfolio-busca .field {
+  flex: 1 1 16rem;
+  margin-bottom: 0;
+}
+
+.btn-limpar {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-limpar:hover {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.portfolio-contagem {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.estado-vazio {
+  border: 1px dashed var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: var(--body-text);
+}
+
+.estado-vazio h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.estado-vazio p {
+  margin-bottom: 1rem;
+}
+
+.portfolio-grid figure[hidden] {
+  display: none;
+}
+
+/* --- Estado carregando: envio do formulário sem layout shift --- */
+.form-status.carregando {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.spinner {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 3px solid var(--loading-track);
+  border-top-color: var(--accent);
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+form[aria-busy="true"] .form-actions .btn {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.form-actions .btn[disabled] {
+  cursor: progress;
+}
+
+/* Skeleton de imagem: reserva o espaço enquanto a foto carrega
+   (sem layout shift); some quando a imagem chega. */
+.post figure,
+.section .image,
+.nossa-historia-figure {
+  background: var(--loading-track);
+  border-radius: var(--radius-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+    border-top-color: var(--loading-track);
+  }
+}

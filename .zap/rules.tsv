@@ -1,0 +1,21 @@
+# ZAP baseline: regras (esp-zap-fail-action, baseline A43/A127, 2026-12-22)
+# fail_action: true no zap.yml: qualquer alerta fora desta lista reprova
+# o job, e HIGH reprova tambem no gate A43. IGNORE somente para o que o
+# GitHub Pages nao permite corrigir no site (header de resposta e CORS
+# sao da plataforma) ou para falso positivo provado abaixo, sempre com
+# compensacao nomeada. Achados conferidos no relatorio da rodada de
+# 2026-12-21 (run 50800627985): nenhum HIGH; os MEDIUM/LOW/INFO sao os
+# plugins listados aqui. Novo plugin ou HIGH novo reprova ate corrigir
+# no site ou justificar aqui com prova.
+10020	IGNORE	(Anti-clickjacking header: Pages nao define header; compensacao frame-buster.js + CSP meta)
+10021	IGNORE	(X-Content-Type-Options: Pages nao define header)
+10035	IGNORE	(HSTS: instancias na raiz manoelvictord.github.io, fora deste site; Pages serve HTTPS forcado)
+10038	IGNORE	(CSP header: CSP estrita entregue via meta no HTML, sem unsafe-inline)
+10055	IGNORE	(CSP sem fallback restante: frame-ancestors nao vale em meta e Pages nao da header, frame-buster compensa; unsafe-inline so nas paginas padrao da raiz do Pages, nao neste site)
+10063	IGNORE	(Permissions-Policy: Pages nao define header)
+10098	IGNORE	(Cross-domain: Access-Control-Allow-Origin da plataforma Pages sobre asset publico estatico, sem credencial nem dado de sessao)
+10202	IGNORE	(Anti-CSRF: formularios postam para o FormSubmit, site estatico sem sessao nem autenticacao, token CSRF nao se aplica; compensacao honeypot _honey e validacao no forms.js)
+90004	IGNORE	(COEP/COOP: Pages nao define header; sem cross-origin isolation necessaria em site estatico publico)
+10015	IGNORE	(Cache-control: Pages nao define header; conteudo publico estatico)
+10049	IGNORE	(Cacheable content: Pages nao define header; conteudo publico)
+10050	IGNORE	(Retrieved from cache: CDN publico do Pages)

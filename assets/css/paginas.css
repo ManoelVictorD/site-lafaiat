@@ -1,0 +1,433 @@
+/* L'Afaiat: páginas (hero, seções, cards, blog, portfólio, contato, formulários). Extraído de main.css em 2026-12-22 preservando ordem de cascata: base, paginas, rodape-responsivo, editorial. Cores só via tokens (scripts/design-lint.mjs). */
+/* --- Hero (página inicial) --- */
+.hero {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 5rem 1.5rem 6rem;
+  color: var(--surface);
+}
+
+.hero .hero-kicker {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(2.75rem, 8vw, 4.5rem);
+  line-height: 1.05;
+  font-weight: 800;
+  color: var(--muted-light);
+  margin: 0.25rem 0 0.75rem;
+}
+
+.hero p {
+  font-weight: 500;
+  font-size: 1.05rem;
+  max-width: 34rem;
+}
+
+.redes-social {
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.redes-social a {
+  color: var(--muted-light);
+  padding: 0.6rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  border-radius: 50%;
+  text-decoration: none;
+}
+
+.redes-social a:hover {
+  color: var(--surface);
+  background: var(--glass-light);
+}
+
+.hero .btn {
+  margin-top: 1.5rem;
+}
+
+/* --- Conteúdo principal --- */
+#content {
+  flex: 1;
+}
+
+.page-intro {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3rem 1.5rem 0;
+  color: var(--surface);
+}
+
+.page-intro h1 {
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.page-intro p {
+  margin-top: 0.5rem;
+  max-width: 46rem;
+  color: var(--muted-light);
+}
+
+.content-box {
+  background: var(--surface);
+  color: var(--body-text);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 30px var(--shadow-strong);
+  max-width: 960px;
+  width: calc(100% - 2rem);
+  margin: 2rem auto 4rem;
+  padding: 2rem;
+}
+
+.content-box h2 {
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+
+.content-box p {
+  margin-bottom: 1rem;
+}
+
+.content-box ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.content-box ul li {
+  margin-bottom: 0.35rem;
+}
+
+/* --- Seções "Sobre Nós" --- */
+.section {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section.reverse {
+  flex-direction: row-reverse;
+}
+
+.section .text {
+  flex: 1 1 50%;
+}
+
+.section .image {
+  flex: 1 1 50%;
+}
+
+.section .image img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.section h3 {
+  font-size: 1rem;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.nossa-historia-figure {
+  margin: 0 0 2.5rem;
+}
+
+.nossa-historia-figure img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.nossa-historia-figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* --- Cards da página inicial --- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 4rem;
+}
+
+.feature-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.feature-card h2 {
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.feature-card p {
+  flex: 1;
+}
+
+.feature-card a {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- Blog --- */
+.post {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 14px var(--shadow-soft);
+}
+
+.post:last-child {
+  margin-bottom: 0;
+}
+
+.post figure {
+  margin: 0;
+}
+
+.post figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.post-body {
+  padding: 1.75rem;
+}
+
+.post h2 {
+  font-size: 1.4rem;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.post-meta {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.post p {
+  margin-bottom: 1rem;
+}
+
+.post p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Portfólio --- */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.portfolio-grid figure {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-grid figure:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px var(--shadow-medium);
+}
+
+.portfolio-grid img {
+  max-height: 90px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.portfolio-grid figcaption {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* --- Portfólio: galeria de desfiles --- */
+.galeria-desfiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.galeria-desfiles figure {
+  margin: 0;
+}
+
+.galeria-desfiles img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+}
+
+.galeria-desfiles figcaption {
+  margin-top: 0.6rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* --- Contato: informações --- */
+.contact-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--body-text);
+}
+
+.contact-item i,
+.contact-item svg.lucide {
+  color: var(--muted);
+}
+
+.contact-item a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+}
+
+/* --- Formulários --- */
+.form-hint {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
+.field {
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.field label .required {
+  color: var(--error);
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input[type="file"],
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--ink);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 0;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field-error {
+  color: var(--error);
+  font-size: 0.875rem;
+  margin-top: 0.3rem;
+}
+
+.form-status {
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.form-status.error {
+  background: var(--error-bg);
+  color: var(--error-ink);
+  border: 1px solid var(--error-line);
+}
+
+.form-actions {
+  margin-top: 1.25rem;
+}
+
+.form-actions .btn {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+  font-size: 1rem;
+  padding: 0.75rem 2rem;
+}
+
+.form-actions .btn:hover {
+  background: var(--body-text);
+  color: var(--surface);
+}
+
+/* --- Página de agradecimento --- */
+.thanks {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.thanks h2 {
+  font-size: 1.75rem;
+}
+

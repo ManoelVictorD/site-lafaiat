@@ -1,0 +1,186 @@
+/* ==========================================================================
+   L'Afaiat — folha de estilos única do site
+   HTML5 + CSS3 · Poppins (auto-hospedada, ver assets/css/fonts.css)
+   · Font Awesome 6.1.0 (ícones de marca) + Lucide (ícones de interface)
+   Estrutura: /assets/css/main.css (compartilhada por todas as páginas)
+   Tokens (cores, tipografia, medidas): /assets/css/tokens.css — carregado
+   antes deste arquivo em todas as páginas; este arquivo consome as
+   variáveis e não repete valores literais de cor/raio/largura.
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--body-text);
+  background: var(--surface);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.background :focus-visible {
+  outline-color: var(--surface);
+}
+
+/* --- Link "pular para o conteúdo" (acessibilidade) --- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  background: var(--surface);
+  color: var(--ink-strong);
+  padding: 0.75rem 1rem;
+  border-radius: 0 0 6px 6px;
+  z-index: 100;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* --- Fundo escuro com a foto do desfile (todas as páginas) --- */
+.background {
+  /* Primeira declaração: fallback para navegadores sem image-set. */
+  background:
+    linear-gradient(var(--overlay-hero-strong), var(--overlay-hero)),
+    url("../img/background.jpg") center / cover no-repeat;
+  /* Segunda declaração: WebP quando suportado, JPEG como fallback. */
+  background:
+    linear-gradient(var(--overlay-hero-strong), var(--overlay-hero)),
+    image-set(
+      url("../img/background.webp") type("image/webp"),
+      url("../img/background.jpg") type("image/jpeg")
+    ) center / cover no-repeat;
+  width: 100%;
+  position: relative;
+}
+
+/* --- Cabeçalho --- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+.logo {
+  display: inline-flex;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.logo img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+#primary-nav ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+#primary-nav a {
+  color: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+#primary-nav a:hover {
+  color: var(--muted-light);
+}
+
+#primary-nav a[aria-current="page"] {
+  border-bottom-color: var(--surface);
+  font-weight: 600;
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--surface);
+  color: var(--surface);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* --- Ícones Lucide (substituem <i data-lucide> por <svg>) --- */
+.lucide {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+/* --- Botões --- */
+.btn {
+  display: inline-block;
+  color: var(--surface);
+  background: transparent;
+  border: 1px solid var(--line-soft);
+  padding: 0.6rem 1.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.btn:hover {
+  background-color: var(--surface);
+  color: var(--ink-strong);
+}
+
+.btn-solid {
+  background-color: var(--surface);
+  color: var(--ink-strong);
+}
+
+.btn-solid:hover {
+  background-color: var(--muted-light);
+  color: var(--ink-strong);
+}
+

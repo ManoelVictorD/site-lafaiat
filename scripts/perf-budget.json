@@ -1,5 +1,5 @@
 {
-  "medidoEm": "2026-12-18",
+  "medidoEm": "2026-12-22",
   "nota": "budget = medido +15% (ratchet: so desce com otimizacao medida, nunca sobe sem registro)",
   "itens": [
     {
@@ -7,17 +7,20 @@
       "arquivos": [
         "index.html"
       ],
-      "medidoBytes": 8047,
+      "medidoBytes": 7913,
       "budgetBytes": 9254
     },
     {
-      "nome": "CSS (tokens+fonts+main)",
+      "nome": "CSS (tokens+fonts+base+paginas+rodape-responsivo+editorial)",
       "arquivos": [
         "assets/css/tokens.css",
         "assets/css/fonts.css",
-        "assets/css/main.css"
+        "assets/css/base.css",
+        "assets/css/paginas.css",
+        "assets/css/rodape-responsivo.css",
+        "assets/css/editorial.css"
       ],
-      "medidoBytes": 20601,
+      "medidoBytes": 22496,
       "budgetBytes": 23691
     },
     {

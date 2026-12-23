@@ -41,7 +41,10 @@ do Pages); decisão, prova e procedimento de retorno em `docs/DOMINIO.md`.
 ├── sitemap.xml                # Mapa do site (7 URLs canônicas)
 ├── robots.txt                 # Allow all + endereço do sitemap
 ├── assets/
-│   ├── css/main.css           # Folha de estilos única (compartilhada)
+│   ├── css/base.css           # Base, cabeçalho e botões
+│   ├── css/paginas.css        # Hero, seções, cards e formulários
+│   ├── css/rodape-responsivo.css # Rodapé e responsivo
+│   ├── css/editorial.css      # Refinamentos editoriais e estados
 │   ├── css/fonts.css          # @font-face da Poppins auto-hospedada
 │   ├── css/tokens.css         # Design tokens (cores, tipografia, medidas)
 │   ├── fonts/                 # Poppins woff2 (latin, 400/500/600/800)

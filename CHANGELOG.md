@@ -1,5 +1,20 @@
 # CHANGELOG — site-lafaiat
 
+## 2026-12-22: auditoria mecânica 22:40, frente B
+
+- ZAP DAST com `fail_action: true` e `.zap/rules.tsv` documentado:
+  IGNORE só para header que o GitHub Pages não permite e para o
+  anti-CSRF dos formulários que postam no FormSubmit (site sem
+  sessão, honeypot como compensação); qualquer outro alerta reprova.
+- Monolito de estilo extraído: `assets/css/main.css` (957 linhas)
+  virou `base.css`, `paginas.css`, `rodape-responsivo.css` e
+  `editorial.css`, na mesma ordem de cascata, com prova por
+  concatenação idêntica e budget de bytes sem subir teto.
+- Cores literais tokenizadas em `tokens.css` com valores idênticos e
+  lint de design executável (`scripts/design-lint.mjs`, passo no CI
+  e teste unitário) reprovando cor ou fonte fora dos tokens e token
+  inexistente.
+
 ## 2026-12-18 — Fechamento das 21 falhas da auditoria mecânica
 
 - Site de volta ao ar em manoelvictord.github.io/site-lafaiat (HTTPS
